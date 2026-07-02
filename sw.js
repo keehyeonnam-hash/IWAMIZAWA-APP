@@ -1,7 +1,7 @@
 /* 이와미자와 선교 2026 — Service Worker (오프라인 우선 / 데이터 최소)
    * 한 번 설치된 뒤에는 네트워크를 거의 사용하지 않습니다.
    * 캐시에 있으면 캐시만 사용(=데이터 0), 없을 때만 네트워크에서 가져옵니다. */
-const CACHE = 'iwm2026-v29';
+const CACHE = 'iwm2026-v31';
 const ASSETS = [
   './',
   './index.html',

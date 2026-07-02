@@ -556,7 +556,7 @@ const Store = (() => {
 /* ===== 구글 시트 데이터 저장소 (Apps Script 웹앱) — 양방향 동기화 =====
    입력값(통계·기도제목·친구·인도자)이 시트에 저장되고, 열 때 시트에서 불러옵니다.
    아래 API_URL 에 배포한 Apps Script 웹앱 주소를 붙여넣으면 활성화됩니다. */
-const API_URL = 'https://script.google.com/macros/s/AKfycbz3Fysoh93AqQ_F8GikUANfMK8NsCpmUEeTEa4luzET92I8nVpqngC9cuZ1ZvQcxtl0/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzz23dV5IhCPABg_7at9NJzRq0wf7LBod7xDpk-8sfWfZXmW1iIrvZSmQcuTI34YdjD/exec';
 const SYNC_KEYS = ['stats','myPrayer','friends','qt'];   // roster는 경건회/말씀통독 탭에서 읽기 전용
 async function remoteSave(key, val){
   if(!API_URL || !SYNC_KEYS.includes(key) || !navigator.onLine) return;
@@ -578,6 +578,7 @@ async function remoteLoad(manual){
     if(data.schedule && Object.keys(data.schedule).length) Store.setLocal('schedule', data.schedule);
     if(Array.isArray(data.notices)) Store.setLocal('notices', data.notices);   // 시트 그대로 반영(비어 있으면 공지 없음)
     ['stats','myPrayer','friends','roster','qt'].forEach(k=>{ if(data[k]!=null) Store.setLocal(k, data[k]); });
+    if(data.roles && typeof data.roles==='object'){ Store.setLocal('roles', data.roles); await applyRoleFromSheet(); }
     // 전체 다시 그리기
     renderDday(); renderTraveler(); renderWeather(); renderHeroRoster(); renderHomeGrid(); renderHomeToday(); renderHomeAlerts(); renderHomeNotice(); renderHomePrayer();
     if(state.tab==='schedule') renderSchedule();
@@ -1421,14 +1422,24 @@ function readImage(file){
    ROLE / SETTINGS
    ============================================================ */
 /* 간단 로그인 — 이름만 입력하면 통계·친구 기록의 작성자로 자동 사용 */
+// 역할은 구글 시트 '권한' 탭(이름→역할)에서 자동 부여. 명단에 없으면 '학생'.
+async function applyRoleFromSheet(){
+  const uname=((await Store.get('userName'))||'').trim();
+  const roles=(await Store.get('roles'))||{};
+  const r=(uname && roles[uname]) ? roles[uname] : '학생';
+  state.role=r; Store.setLocal('role', r);
+  if(state.tab==='notices') renderNotices();   // 공지 작성·삭제 버튼 즉시 반영
+  return r;
+}
 function openLogin(){
   window._loginLock = true;
   openSheet(`<h3>이름 입력 (로그인)</h3>
     <p style="font-size:12.5px;color:var(--ink-soft);margin:-8px 0 13px;line-height:1.6">입력한 이름이 <b>통계·친구 기록의 작성자</b>로 자동 표시됩니다. 언제든 설정(우측 상단 톱니)에서 바꿀 수 있어요.</p>
     <div class="field"><input id="login-name" placeholder="이름을 입력하세요" autocomplete="off" /></div>
     <button class="btn-primary" id="login-go">시작하기</button>`);
-  const go=()=>{ const v=$('#login-name').value.trim(); if(!v){ toast('이름을 입력해 주세요'); return; }
+  const go=async()=>{ const v=$('#login-name').value.trim(); if(!v){ toast('이름을 입력해 주세요'); return; }
     Store.setLocal('userName', v); Store.setLocal('statName', v); Store.setLocal('lastAuthor', v);
+    await applyRoleFromSheet();   // 권한 명단에서 역할 자동 부여
     window._loginLock=false; closeSheet(); toast(`${v}님 환영합니다 🙏`);
     if(state.tab==='stats') renderStats();
   };
@@ -1443,8 +1454,12 @@ async function openRoleSheet(){
     <div class="field"><label>내 이름 (작성자)</label>
       <div style="display:flex;gap:8px"><input id="set-name" value="${escapeHtml(uname)}" placeholder="이름" style="flex:1;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:11px 13px;font-size:14px;font-family:inherit;color:var(--ink)" /><button class="btn-ghost" id="set-name-save">저장</button></div>
       <div style="font-size:11px;color:var(--ink-soft);margin-top:5px">통계·친구 기록의 작성자로 자동 입력됩니다.</div></div>
-    <div class="field"><label>현재 역할 (권한 범위 미리보기)</label>
-      <div class="chips" id="roleChips">${roles.map(r=>`<button class="${r===state.role?'on':''}" data-r="${r}">${r}</button>`).join('')}</div></div>
+    <div class="field"><label>내 역할</label>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-weight:600;font-size:15px;color:var(--ink)">${escapeHtml(state.role||'학생')}</span>
+        <span style="font-size:11px;color:var(--ink-soft)">· 구글 시트 ‘권한’ 탭에서 관리됩니다</span>
+      </div>
+      <div style="font-size:11px;color:var(--ink-soft);margin-top:5px">이름을 명단에 등록하면 모든 기기에서 같은 역할로 로그인됩니다.</div></div>
     <div style="font-size:12px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.7">
       <b>· 학생/전도팀장</b> — 자기 지역 열람, 통계 입력, 친구 기록, 기도제목 작성<br/>
       <b>· 학생팀장</b> — 학생 권한 + 공지 작성·삭제<br/>
@@ -1456,15 +1471,10 @@ async function openRoleSheet(){
       <button class="btn-ghost" id="resetData" style="flex:1;justify-content:center;color:var(--seal)">데이터 초기화</button>
     </div>
     <button class="btn-primary" onclick="closeSheet()">닫기</button>`);
-  $('#set-name-save').onclick=()=>{ const v=$('#set-name').value.trim(); if(!v){ toast('이름을 입력해 주세요'); return; }
-    Store.setLocal('userName',v); Store.setLocal('statName',v); Store.setLocal('lastAuthor',v); toast('이름을 저장했습니다 ✓'); if(state.tab==='stats') renderStats(); };
-  $('#roleChips').querySelectorAll('button').forEach(b=>b.onclick=async()=>{
-    state.role=b.dataset.r; await Store.set('role',b.dataset.r);
-    $('#roleChips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    toast(`역할: ${b.dataset.r}`);
-    if(state.tab==='notices') renderNotices();   // 공지 작성·삭제 버튼 즉시 반영
-  });
-  $('#logoutBtn').onclick=()=>{ Store.setLocal('userName',''); closeSheet(); openLogin(); };
+  $('#set-name-save').onclick=async()=>{ const v=$('#set-name').value.trim(); if(!v){ toast('이름을 입력해 주세요'); return; }
+    Store.setLocal('userName',v); Store.setLocal('statName',v); Store.setLocal('lastAuthor',v);
+    await applyRoleFromSheet(); toast('이름을 저장했습니다 ✓'); closeSheet(); openRoleSheet(); if(state.tab==='stats') renderStats(); };
+  $('#logoutBtn').onclick=async()=>{ Store.setLocal('userName',''); Store.setLocal('role','학생'); state.role='학생'; closeSheet(); openLogin(); };
   $('#resetData').onclick=()=>{
     ['schedule','notices','friends','myPrayer','stats','roster','ackNotices'].forEach(k=>localStorage.removeItem('iwm2026:'+k));
     location.reload();
