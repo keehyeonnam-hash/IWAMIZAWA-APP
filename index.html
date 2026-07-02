@@ -1308,4 +1308,233 @@ function renderLibrary(){
     const it=el(`<div class="libitem"><div class="lic" style="${tint(l.color)}"><span style="font-size:21px">${l.ic}</span></div><div class="lb"><h4>${l.title}</h4><p><span class="tag-type" style="background:color-mix(in srgb,${l.tcolor} 15%,#fff);color:${l.tcolor}">${l.type}</span>${l.desc}</p></div><button class="open" style="background:${l.tcolor}">열기</button></div>`);
     it.querySelector('.open').onclick=()=>{
       if(l.page) go(l.page);
-      else if(l.url && /\.pdf($|\?)/i.test(l.url
+      else if(l.url && /\.pdf($|\?)/i.test(l.url)) openPdf(l.url, l.title);   // PDF는 앱 안에서 열기
+      else window.open(l.url, '_blank', 'noopener');                          // 외부 링크는 새 창
+    };
+    box.appendChild(it);
+  });
+}
+function openPdf(url, title){ state.pdfUrl=url; state.pdfTitle=title; go('pdfview'); }
+function renderPdf(){
+  $('#pdfTitle').textContent = state.pdfTitle || '자료';
+  $('#pdfFallback').href = state.pdfUrl || '#';
+  if($('#pdfFrame').getAttribute('src') !== state.pdfUrl) $('#pdfFrame').src = state.pdfUrl || '';
+}
+
+/* ===== 아침 QT — 핸드북의 날짜별 경건회 말씀·통독 (앱에서 작성/저장) ===== */
+const QT_DATA = {
+  '2026-07-07':{d:1,  ref:'마태복음 28:1-20',       acts:'사도행전 1,2장',   rom:'로마서 1,2장'},
+  '2026-07-08':{d:2,  ref:'사도행전 1:1-11',        acts:'사도행전 3,4장',   rom:'로마서 3,4장'},
+  '2026-07-09':{d:3,  ref:'빌립보서 2:1~11',        acts:'사도행전 5,6장',   rom:'로마서 5장'},
+  '2026-07-10':{d:4,  ref:'여호수아 1:1~9',         acts:'사도행전 7,8장',   rom:'로마서 6장'},
+  '2026-07-11':{d:5,  ref:'잠언 3:1-12',            acts:'사도행전 9,10장',  rom:'로마서 7장'},
+  '2026-07-12':{d:6,  ref:'로마서 1:1-17',          acts:'사도행전 11,12장', rom:'로마서 8장'},
+  '2026-07-13':{d:7,  ref:'고린도전서 13:1-13',     acts:'사도행전 13,14장', rom:'로마서 9장'},
+  '2026-07-14':{d:8,  ref:'마가복음 10:35-45',      acts:'사도행전 15,16장', rom:'로마서 10장'},
+  '2026-07-15':{d:9,  ref:'빌립보서 3:17-21',       acts:'사도행전 17,18장', rom:'로마서 11장'},
+  '2026-07-16':{d:10, ref:'골로새서 3:1-17, 4:2-6', acts:'사도행전 19,20장', rom:'로마서 12장'},
+  '2026-07-17':{d:11, ref:'갈라디아서 6:1-18',      acts:'사도행전 21,22장', rom:'로마서 13장'},
+  '2026-07-18':{d:12, ref:'빌립보서 4:1-20',        acts:'사도행전 23,24장', rom:'로마서 14장'},
+  '2026-07-19':{d:13, ref:'마태복음 5:1-16',        acts:'사도행전 25,26장', rom:'로마서 15장'},
+  '2026-07-20':{d:14, ref:'요한복음 15:1-17',       acts:'사도행전 27장',    rom:'로마서 16장'},
+  '2026-07-21':{d:15, ref:'사도행전 20:17-38',      acts:'사도행전 28장',    rom:''},
+};
+const QT_DATES = Object.keys(QT_DATA);
+async function renderQt(){
+  if(!state.qtDate || !QT_DATA[state.qtDate]){ state.qtDate = QT_DATA[todayStr]? todayStr : QT_DATES[0]; }
+  const d=parse(state.qtDate), q=QT_DATA[state.qtDate];
+  $('#qtDateBig').textContent = `DAY ${q.d} · 7월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+  $('#qtPassage').innerHTML = `<div class="lbl">오늘의 말씀 · Day ${q.d}</div><div class="ref">${q.ref}</div><div class="readings"><span>통독&nbsp; <b>${q.acts}</b></span>${q.rom?`<span><b>${q.rom}</b></span>`:''}</div>`;
+  let list=await Store.get('qt'); if(!Array.isArray(list)) list=[];
+  const name=(await Store.get('userName'))||'';
+  const a=list.find(r=>r.date===state.qtDate && r.name===name)||{};
+  $('#qt-observe').value=a.observe||''; $('#qt-apply').value=a.apply||'';
+  $('#qt-thanks').value=a.thanks||''; $('#qt-scene').value=a.scene||''; $('#qt-prayer').value=a.prayer||'';
+}
+async function saveQtCurrent(silent){
+  if(!state.qtDate) return;
+  const name=(await Store.get('userName'))||'';
+  let list=await Store.get('qt'); if(!Array.isArray(list)) list=[];
+  const rec={ date:state.qtDate, name, observe:$('#qt-observe').value, apply:$('#qt-apply').value, thanks:$('#qt-thanks').value, scene:$('#qt-scene').value, prayer:$('#qt-prayer').value };
+  const empty = !rec.observe && !rec.apply && !rec.thanks && !rec.scene && !rec.prayer;
+  const idx=list.findIndex(r=>r.date===state.qtDate && r.name===name);
+  if(idx>=0){ if(empty) list.splice(idx,1); else list[idx]=rec; }
+  else if(!empty) list.push(rec);
+  await Store.set('qt', list);   // 로컬 + 하루묵상 탭 동기화
+  if(!silent) toast('QT를 저장했습니다 🙏');
+}
+function qtShift(delta){
+  saveQtCurrent(true);
+  const d=parse(state.qtDate); d.setDate(d.getDate()+delta); const s=fmt(d);
+  if(QT_DATA[s]){ state.qtDate=s; renderQt(); }
+}
+
+/* ============================================================
+   RENDER: FRIENDS
+   ============================================================ */
+async function renderFriends(){
+  const fr=await Store.get('friends'); const box=$('#friendList'); box.innerHTML='';
+  if(!fr.length){ box.innerHTML='<div class="empty">— 아직 기록된 친구가 없습니다 —</div>'; }
+  fr.forEach(f=>{
+    const photo = f.photo? `<img class="ph" src="${f.photo}" />` : `<div class="ph">🙂</div>`;
+    const it=el(`<div class="friend">${photo}<div class="fb"><h4>${escapeHtml(f.name)} <span style="font-size:13px">${f.flag||''}</span> <span style="font-size:11px;color:var(--ink-soft)">${escapeHtml(f.country||'')}</span></h4><div class="maj">📖 ${escapeHtml(f.major||'')}</div><div class="memo">💬 ${escapeHtml(f.memo||'')}</div>${f.prayer?`<div class="pr"><b>🙏 기도제목</b> ${escapeHtml(f.prayer)}</div>`:''}${(f.author||f.date)?`<div style="font-size:10.5px;color:var(--ink-soft);margin-top:5px">✍️ ${escapeHtml(f.author||'')}${f.date?` · ${String(f.date).slice(5).replace('-','.')}`:''}</div>`:''}<button class="del" data-id="${f.id}" style="margin-top:6px">기록 삭제</button></div></div>`);
+    it.querySelector('.del').onclick=async()=>{ const arr=(await Store.get('friends')).filter(x=>x.id!==f.id); await Store.set('friends',arr); renderFriends(); };
+    box.appendChild(it);
+  });
+}
+async function openFriendForm(){
+  const lastAuthor = (await Store.get('userName')) || (await Store.get('lastAuthor')) || '';
+  openSheet(`<h3>만난 친구 기록 추가</h3>
+    <div class="field"><label>이름</label><input id="ff-name" placeholder="예: Yuki Tanaka" /></div>
+    <div class="field"><label>전공 / 소속</label><input id="ff-major" placeholder="예: 국제관계학" /></div>
+    <div class="field"><label>메모</label><textarea id="ff-memo" placeholder="만남의 내용, 관심사 등"></textarea></div>
+    <div class="field"><label>기도제목</label><input id="ff-prayer" placeholder="이 친구를 위한 기도제목" /></div>
+    <div class="field"><label>작성자 (기록한 사람)</label><input id="ff-author" placeholder="본인 이름" value="${escapeHtml(lastAuthor)}" /></div>
+    <div class="field"><label>사진 (선택 · 동의받은 사진만)</label><input id="ff-photo" type="file" accept="image/*" /></div>
+    <button class="btn-primary" id="ff-save">저장하기</button>`);
+  $('#ff-save').onclick=async()=>{
+    const name=$('#ff-name').value.trim(); if(!name){ toast('이름을 입력해 주세요'); return; }
+    const file=$('#ff-photo').files[0]; let photo='';
+    if(file){ photo=await readImage(file); }
+    const author=$('#ff-author').value.trim();
+    if(author) Store.setLocal('lastAuthor', author);
+    const arr=await Store.get('friends');
+    arr.unshift({id:'f'+Date.now(), date:todayStr, name, flag:'🇯🇵', country:'일본', major:$('#ff-major').value.trim(), memo:$('#ff-memo').value.trim(), prayer:$('#ff-prayer').value.trim(), author, photo});
+    await Store.set('friends',arr); closeSheet(); renderFriends(); toast('친구 기록을 저장했습니다 ❤️');
+  };
+}
+function readImage(file){
+  return new Promise(res=>{
+    const r=new FileReader();
+    r.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{ const c=document.createElement('canvas'); const max=220; let w=img.width,h=img.height;  // 시트 셀 용량(5만자) 내에 들도록 축소
+        const sc=Math.min(1,max/Math.max(w,h)); c.width=w*sc; c.height=h*sc;
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.55)); };
+      img.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   ROLE / SETTINGS
+   ============================================================ */
+/* 간단 로그인 — 이름만 입력하면 통계·친구 기록의 작성자로 자동 사용 */
+function openLogin(){
+  window._loginLock = true;
+  openSheet(`<h3>이름 입력 (로그인)</h3>
+    <p style="font-size:12.5px;color:var(--ink-soft);margin:-8px 0 13px;line-height:1.6">입력한 이름이 <b>통계·친구 기록의 작성자</b>로 자동 표시됩니다. 언제든 설정(우측 상단 톱니)에서 바꿀 수 있어요.</p>
+    <div class="field"><input id="login-name" placeholder="이름을 입력하세요" autocomplete="off" /></div>
+    <button class="btn-primary" id="login-go">시작하기</button>`);
+  const go=()=>{ const v=$('#login-name').value.trim(); if(!v){ toast('이름을 입력해 주세요'); return; }
+    Store.setLocal('userName', v); Store.setLocal('statName', v); Store.setLocal('lastAuthor', v);
+    window._loginLock=false; closeSheet(); toast(`${v}님 환영합니다 🙏`);
+    if(state.tab==='stats') renderStats();
+  };
+  $('#login-go').onclick=go;
+  $('#login-name').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+}
+async function ensureUser(){ const n=await Store.get('userName'); if(!n) openLogin(); }
+async function openRoleSheet(){
+  const roles=['학생','전도팀장','학생팀장','간사','선교 팀장'];
+  const uname=(await Store.get('userName'))||'';
+  openSheet(`<h3>내 정보 · 설정</h3>
+    <div class="field"><label>내 이름 (작성자)</label>
+      <div style="display:flex;gap:8px"><input id="set-name" value="${escapeHtml(uname)}" placeholder="이름" style="flex:1;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:11px 13px;font-size:14px;font-family:inherit;color:var(--ink)" /><button class="btn-ghost" id="set-name-save">저장</button></div>
+      <div style="font-size:11px;color:var(--ink-soft);margin-top:5px">통계·친구 기록의 작성자로 자동 입력됩니다.</div></div>
+    <div class="field"><label>현재 역할 (권한 범위 미리보기)</label>
+      <div class="chips" id="roleChips">${roles.map(r=>`<button class="${r===state.role?'on':''}" data-r="${r}">${r}</button>`).join('')}</div></div>
+    <div style="font-size:12px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.7">
+      <b>· 학생/전도팀장</b> — 자기 지역 열람, 통계 입력, 친구 기록, 기도제목 작성<br/>
+      <b>· 학생팀장</b> — 학생 권한 + 공지 작성·삭제<br/>
+      <b>· 간사</b> — 담당 지역 공지·일정·자료 관리<br/>
+      <b>· 선교 팀장</b> — 전체 지역 확인 및 관리
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn-ghost" id="logoutBtn" style="flex:1;justify-content:center">로그아웃(이름 변경)</button>
+      <button class="btn-ghost" id="resetData" style="flex:1;justify-content:center;color:var(--seal)">데이터 초기화</button>
+    </div>
+    <button class="btn-primary" onclick="closeSheet()">닫기</button>`);
+  $('#set-name-save').onclick=()=>{ const v=$('#set-name').value.trim(); if(!v){ toast('이름을 입력해 주세요'); return; }
+    Store.setLocal('userName',v); Store.setLocal('statName',v); Store.setLocal('lastAuthor',v); toast('이름을 저장했습니다 ✓'); if(state.tab==='stats') renderStats(); };
+  $('#roleChips').querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+    state.role=b.dataset.r; await Store.set('role',b.dataset.r);
+    $('#roleChips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    toast(`역할: ${b.dataset.r}`);
+    if(state.tab==='notices') renderNotices();   // 공지 작성·삭제 버튼 즉시 반영
+  });
+  $('#logoutBtn').onclick=()=>{ Store.setLocal('userName',''); closeSheet(); openLogin(); };
+  $('#resetData').onclick=()=>{
+    ['schedule','notices','friends','myPrayer','stats','roster','ackNotices'].forEach(k=>localStorage.removeItem('iwm2026:'+k));
+    location.reload();
+  };
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openSheet(html){ $('#sheet').innerHTML='<div class="grab"></div>'+html; $('#modal').classList.add('open'); }
+function closeSheet(){ $('#modal').classList.remove('open'); }
+$('#modal').onclick=e=>{ if(e.target.id==='modal' && !window._loginLock) closeSheet(); };
+
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+const FAB_TABS={ friends:openFriendForm };
+function go(tab){
+  state.tab=tab;
+  $$('.page').forEach(p=>p.classList.toggle('active',p.id===tab));
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  window.scrollTo({top:0,behavior:'instant'});
+  const fab=$('#fab');
+  if(FAB_TABS[tab]){ fab.style.display='flex'; fab.onclick=FAB_TABS[tab]; } else fab.style.display='none';
+  if(tab==='schedule') renderSchedule();
+  if(tab==='notices') renderNotices();
+  if(tab==='stats') renderStats();
+  if(tab==='prayer') renderPrayer();
+  if(tab==='library') renderLibrary();
+  if(tab==='qt') renderQt();
+  if(tab==='pdfview') renderPdf();
+  if(tab==='friends') renderFriends();
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(async function(){
+  await initData();
+  renderDday(); renderTraveler(); renderWeather(); renderHeroRoster(); renderHomeGrid(); renderHomeToday(); renderHomeAlerts(); renderHomeNotice(); renderHomePrayer();
+  $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  $('#roleBtn').onclick=openRoleSheet;
+  $('#homeLogo').onclick=()=>go('home');
+  $('#qtBack').onclick=()=>{ saveQtCurrent(true); go('library'); };
+  $('#qtPrev').onclick=()=>qtShift(-1);
+  $('#qtNext').onclick=()=>qtShift(1);
+  $('#qtSave').onclick=()=>saveQtCurrent(false);
+  $('#pdfBack').onclick=()=>{ $('#pdfFrame').src='about:blank'; go('library'); };
+  ensureUser();   // 이름 미설정 시 로그인(이름 입력) 창
+  $('#noticeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    state.noticeFilter=b.dataset.f; $('#noticeSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderNotices();
+  });
+  $('#statSave').onclick=saveStats;
+  $('#statName').addEventListener('change', ()=>{ const v=$('#statName').value.trim(); if(v) Store.setLocal('statName',v); renderStats(); });
+  $('#statPrev').onclick=()=>{ const d=parse(state.statDate); d.setDate(d.getDate()-1); state.statDate=clampTripDate(fmt(d)); renderStats(); };
+  $('#statNext').onclick=()=>{ const d=parse(state.statDate); d.setDate(d.getDate()+1); state.statDate=clampTripDate(fmt(d)); renderStats(); };
+  $('#prayerAdd').onclick=addPrayer;
+  $('#prayerInput').addEventListener('keydown',e=>{ if(e.key==='Enter') addPrayer(); });
+  $('#syncBtn').onclick=()=>remoteLoad(true);
+  if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
+  // 온라인이면 구글 시트에서 전체 데이터 자동 불러오기 (실패해도 캐시 사용)
+  if(navigator.onLine) remoteLoad();
+  // 앱을 다시 볼 때 자동 새로고침 (시트 수정 후 앱으로 돌아오면 바로 반영)
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && navigator.onLine) remoteLoad(); });
+  // 앱이 열려 있는 동안 주기적 자동 새로고침 (30초, 온라인·화면 표시 중일 때만)
+  setInterval(()=>{ if(document.visibilityState==='visible' && navigator.onLine) remoteLoad(); }, 30000);
+})();
+</script>
+</body>
+</html>
