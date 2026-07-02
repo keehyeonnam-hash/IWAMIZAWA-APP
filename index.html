@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#f0ebe4" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="이와미자와 선교" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>이와미자와 선교 2026</title>
+<!-- 오프라인 우선: 외부 폰트 CDN을 사용하지 않고 기기 내장 글꼴(시스템 명조/세리프)로 표시합니다. -->
+
+<style>
+:root{
+  --bg:#f0ebe4; --paper:#faf7f1; --paper-2:#f5f0e8;
+  --ink:#2b2622; --ink-soft:#6b6258; --line:#ddd4c6; --line-soft:#e7ded1;
+  --seal:#b4502e; --seal-soft:#c97a57;
+  --c-notice:#7c5cc4; --c-sched:#3f7ed6; --c-stat:#2f9e8f;
+  --c-pray:#5566c9; --c-lib:#3f7ed6; --c-friend:#c9568f; --c-gold:#b08a3e;
+  --shadow:0 1px 2px rgba(43,38,34,.05),0 8px 24px rgba(43,38,34,.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+  padding-bottom:calc(70px + env(safe-area-inset-bottom));
+  max-width:520px; margin:0 auto; position:relative; min-height:100vh;
+}
+.serif{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif}
+.cormorant{font-family:'Cormorant Garamond',Georgia,serif}
+h1,h2,h3{margin:0;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(240,235,228,.9);
+  backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;
+  display:flex;align-items:center;gap:12px}
+.topbar .seal{width:34px;height:34px;border:1.5px solid var(--seal);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--seal);
+  font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;flex:0 0 auto}
+.topbar .tt{flex:1;min-width:0}
+.topbar .tt h1{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:17px;letter-spacing:-.3px}
+.topbar .tt p{margin:1px 0 0;font-size:10.5px;color:var(--ink-soft);
+  font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.4px}
+.iconbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:var(--ink-soft);border:1px solid var(--line)}
+.iconbtn:active{background:var(--paper-2)}
+
+/* ---------- page ---------- */
+.page{display:none;padding:16px 16px 24px;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--seal);
+  font-size:13px;letter-spacing:.5px}
+.ch{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--ink);
+  padding-bottom:8px;margin:22px 4px 14px}
+.ch .no{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--seal);font-size:13px}
+.ch h2{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:19px;flex:1}
+.ch .all{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--ink-soft);font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{background:#241f1b;color:#efe9e0;border-radius:var(--r);padding:15px 18px 12px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero .issue{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;letter-spacing:2px;
+  font-size:11px;color:#b7ada0;text-transform:uppercase}
+.hero h2{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:21px;margin-top:8px}
+.hero .sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#b7ada0;font-size:14px;margin-top:2px}
+.hero .dday{font-family:'Cormorant Garamond',Georgia,serif;font-size:64px;line-height:1;margin:14px 0 4px;font-weight:600}
+.hero .dday small{font-size:26px;color:#b7ada0}
+.hero .ddesc{font-size:12.5px;color:#b7ada0;font-style:italic;font-family:'Cormorant Garamond',Georgia,serif}
+.hero .seal2{position:absolute;top:16px;right:16px;width:54px;height:54px;border-radius:50%;
+  border:1.5px solid var(--seal-soft);color:var(--seal-soft);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:8.5px;letter-spacing:1px;text-align:center;line-height:1.2}
+.hero .legs{position:relative;display:flex;justify-content:space-between;border-top:1px solid #3a342d;
+  margin-top:14px;padding-top:10px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+  font-size:12px;color:#9b9184}
+.hero .traveler{position:absolute;top:0;left:0;transform:translateY(-55%);font-size:15px;line-height:1;
+  transition:left 1.4s cubic-bezier(.45,0,.2,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.hero .traveler.plane{transform:translateY(-55%) scaleX(-1)}
+.hero .legs b{color:#e7ddcf;font-style:normal;font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-weight:400}
+.hero .heromid{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 2px}
+.hero .heromid-l{flex:0 0 auto}
+.hero .heromid .dday{margin:0}
+.hero .heromid .ddesc{margin-top:3px}
+.hero-roster{flex:0 0 auto;min-width:0;border-left:1px solid #3a342d;padding-left:12px;text-align:left}
+.hero-weather{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e7ddcf;padding:0 6px}
+.hero-weather:empty{display:none}
+.hero-weather .wx-ic{font-size:29px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.hero-weather .wx-temp{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600;line-height:1.1;margin-top:3px}
+.hero-weather .wx-desc{font-size:9.5px;color:#b7ada0;margin-top:1px}
+.hero-weather .wx-hl{font-size:9.5px;color:#9b9184;font-family:'Cormorant Garamond',Georgia,serif;margin-top:1px}
+.hero-roster:empty{display:none}
+.hero-roster .hr-day{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#b7ada0;font-size:9px;letter-spacing:.2px}
+.hero-roster .hr-line{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:4px;line-height:1.15}
+.hero-roster .hr-k{font-size:7.5px;font-weight:700;padding:1px 6px;border-radius:20px;flex:0 0 auto}
+.hero-roster .hr-k.pray{background:rgba(85,102,201,.30);color:#bcc4ef}
+.hero-roster .hr-k.ras{background:rgba(201,122,87,.32);color:#e8b094}
+.hero-roster .hr-n{font-size:10px;color:#e7ddcf;font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-roster .hr-n.empty{color:#8c8377;font-style:italic;font-family:'Cormorant Garamond',Georgia,serif}
+
+/* ---------- verse ---------- */
+.verse{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;margin-top:12px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.verse .bk{font-size:20px}
+.verse b{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:13.5px}
+.verse p{margin:2px 0 0;font-size:12px;color:var(--ink-soft)}
+
+/* ---------- home alerts (새 공지 배너) ---------- */
+#homeAlerts:empty{display:none}
+.alertcard{display:flex;gap:11px;align-items:flex-start;background:var(--paper);
+  border:1px solid var(--seal-soft);border-left:3px solid var(--seal);border-radius:14px;
+  padding:12px 13px;margin-top:12px;box-shadow:var(--shadow);animation:fade .3s}
+.alertcard .ac-body{flex:1;min-width:0}
+.alertcard h4{font-size:13.5px;margin-top:4px}
+.alertcard p{font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+.alertcard .ac-check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--seal);color:var(--seal);display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.alertcard .ac-check:active{background:var(--seal);color:#fff}
+.alertcard .ac-check svg{width:17px;height:17px}
+.alertstack{position:relative;margin-top:12px}
+.alertstack .alertcard{margin-top:0}
+.alertstack.stacked{margin-bottom:11px}
+.alertstack.stacked .alertcard{position:relative;z-index:2}
+.alertstack.stacked::before{content:"";position:absolute;left:7px;right:7px;top:8px;bottom:-6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;z-index:1}
+.alertstack.stacked::after{content:"";position:absolute;left:15px;right:15px;top:14px;bottom:-11px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:14px;z-index:0}
+
+/* ---------- quick grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  box-shadow:var(--shadow);transition:transform .12s}
+.tile:active{transform:scale(.96)}
+.tile .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.tile span{font-size:12.5px;font-weight:600}
+.tile small{font-size:9.5px;color:var(--ink-soft);margin-top:-4px}
+
+/* ---------- cards / list ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden}
+.empty{text-align:center;color:var(--ink-soft);font-style:italic;
+  font-family:'Cormorant Garamond',Georgia,serif;padding:34px 10px;font-size:14px}
+.empty.dash{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+
+/* schedule timeline */
+.tl-item{display:flex;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+.tl-item:last-child{border-bottom:none}
+.tl-time{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:15px;color:var(--seal);
+  width:48px;flex:0 0 auto;padding-top:1px}
+.tl-body h4{font-size:14px;font-weight:600}
+.tl-body p{margin:3px 0 0;font-size:11.5px;color:var(--ink-soft);display:flex;align-items:center;gap:4px}
+.tl-tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:20px;margin-top:5px;
+  background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line)}
+
+/* 현재 시각 캐릭터 마커 */
+#schedList{position:relative}
+.tl-item{transition:background .4s}
+.tl-item.current{background:color-mix(in srgb,var(--seal) 8%,var(--paper))}
+.nowmark{position:absolute;left:0;right:0;height:0;z-index:6;pointer-events:none;
+  transition:top 1.4s cubic-bezier(.34,1.1,.4,1)}
+.nowmark .nowline{position:absolute;left:44px;right:74px;top:0;border-top:2px dashed var(--seal);opacity:.4}
+.nowmark .nowtime{position:absolute;right:8px;top:0;transform:translateY(-50%);background:var(--seal);
+  color:#fff;font-size:9.5px;padding:2px 8px;border-radius:20px;white-space:nowrap;
+  font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.3px}
+.nowmark .ch-ava{position:absolute;left:1px;top:0;transform:translateY(-50%)}
+.nowmark .ch-ava .face{font-size:27px;line-height:1;display:block;
+  animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(43,38,34,.25))}
+@keyframes bob{0%,100%{transform:translateY(-2.5px)}50%{transform:translateY(2.5px)}}
+
+/* 인도 순서 (기도회 인도자 · 라스 발표자) */
+.roster{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+.roster:last-child{border-bottom:none}
+.roster:active{background:var(--paper-2)}
+.roster .rdate{width:46px;flex:0 0 auto;text-align:center}
+.roster .rdate b{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;color:var(--seal);display:block;line-height:1}
+.roster .rdate small{font-size:10px;color:var(--ink-soft)}
+.roster .rassign{flex:1;display:flex;flex-direction:column;gap:6px}
+.rline{display:flex;align-items:center;gap:8px}
+.rk{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;flex:0 0 auto}
+.rk.pray{background:color-mix(in srgb,var(--c-pray) 16%,#fff);color:var(--c-pray)}
+.rk.ras{background:color-mix(in srgb,var(--seal) 14%,#fff);color:var(--seal)}
+.rn{font-size:13.5px;font-weight:600}
+.rn.empty{color:var(--ink-soft);font-weight:400;font-style:italic}
+.roster .redit{color:var(--line);flex:0 0 auto}
+
+/* date strip */
+.datestrip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.datestrip::-webkit-scrollbar{display:none}
+.dchip{flex:0 0 auto;width:50px;text-align:center;padding:8px 0;border-radius:13px;
+  border:1px solid var(--line);background:var(--paper)}
+.dchip small{display:block;font-size:9.5px;color:var(--ink-soft)}
+.dchip b{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600}
+.dchip .dd{font-size:8.5px;color:var(--seal)}
+.dchip.on{background:#241f1b;border-color:#241f1b;color:#efe9e0}
+.dchip.on small,.dchip.on .dd{color:#b7ada0}
+
+/* notice */
+.notice{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+.notice:last-child{border-bottom:none}
+.notice .nic{width:40px;height:40px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.notice .ntx{flex:1;min-width:0}
+.badge{display:inline-block;font-size:10px;padding:1px 8px;border-radius:20px;font-weight:600}
+.notice h4{font-size:13.5px;margin-top:4px}
+.notice p{margin:3px 0 0;font-size:11.5px;color:var(--ink-soft)}
+.notice .dt{font-size:10.5px;color:var(--ink-soft);flex:0 0 auto;font-family:'Cormorant Garamond',Georgia,serif}
+
+/* segmented */
+.seg{display:flex;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px}
+.seg button{flex:1;padding:8px 0;font-size:12.5px;border-radius:9px;color:var(--ink-soft);font-weight:600}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+
+/* stat summary */
+.statsum{background:linear-gradient(135deg,#2f9e8f,#3f7ed6);color:#fff;border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow)}
+.statsum h3{font-size:13px;font-weight:600;opacity:.95;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.statsum .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;text-align:center}
+.statsum .row div b{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;display:block}
+.statsum .row div small{font-size:10px;opacity:.9}
+
+/* stat input */
+.statrow{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+.statrow:last-child{border-bottom:none}
+.statrow .sic{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.statrow .sl{flex:1;min-width:0}
+.statrow .sl h4{font-size:13.5px}
+.statrow .sl p{margin:1px 0 0;font-size:10.5px;color:var(--ink-soft)}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:3px}
+.stepper button{width:30px;height:30px;border-radius:8px;font-size:19px;color:var(--seal);display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.stepper button:active{background:var(--line-soft)}
+.stepper input{width:38px;text-align:center;border:none;background:none;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;color:var(--ink)}
+
+/* friend */
+.friend{display:flex;gap:13px;padding:14px 16px;border-bottom:1px solid var(--line-soft)}
+.friend:last-child{border-bottom:none}
+.friend .ph{width:62px;height:62px;border-radius:14px;flex:0 0 auto;object-fit:cover;background:var(--paper-2);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:22px;border:1px solid var(--line)}
+.friend .fb{flex:1;min-width:0}
+.friend .fb h4{font-size:14.5px;display:flex;align-items:center;gap:6px}
+.friend .fb .maj{font-size:11.5px;color:var(--c-sched);margin-top:2px}
+.friend .fb .memo{font-size:11.5px;color:var(--ink-soft);margin-top:4px}
+.friend .fb .pr{font-size:11.5px;margin-top:6px;background:var(--paper-2);border-radius:9px;padding:5px 8px;border:1px solid var(--line)}
+.friend .fb .pr b{color:var(--c-pray)}
+
+/* library */
+.libitem{display:flex;gap:13px;align-items:center;padding:15px 16px;border-bottom:1px solid var(--line-soft)}
+.libitem:last-child{border-bottom:none}
+.libitem .lic{width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.libitem .lb{flex:1}
+.libitem .lb h4{font-size:14px}
+.libitem .lb p{font-size:11px;color:var(--ink-soft);margin-top:2px}
+.libitem .open{font-size:12px;font-weight:700;color:var(--paper);background:var(--c-lib);padding:7px 14px;border-radius:10px}
+.tag-type{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:6px}
+
+/* 아침 QT */
+.qt-passage{background:#241f1b;color:#efe9e0;border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.qt-passage .lbl{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#b7ada0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.qt-passage .ref{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:22px;margin-top:7px}
+.qt-passage .readings{border-top:1px solid #3a342d;margin-top:13px;padding-top:11px;font-size:12.5px;color:#9b9184;display:flex;gap:16px;flex-wrap:wrap}
+.qt-passage .readings b{color:#e7ddcf;font-weight:400;font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif}
+.qtarea{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:12px 13px;font-size:14px;font-family:inherit;color:var(--ink);min-height:88px;resize:vertical;line-height:1.6;box-shadow:var(--shadow)}
+.qtarea:focus{outline:none;border-color:var(--seal)}
+.qt-q{font-size:12.5px;font-weight:600;color:var(--ink-soft);margin:0 4px 8px}
+/* 인앱 PDF 뷰어 */
+.pdfframe-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--paper-2)}
+.pdfframe{width:100%;height:calc(100vh - 200px);min-height:440px;border:none;display:block;background:#fff}
+
+/* prayer */
+.prayer{padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+.prayer:last-child{border-bottom:none}
+.prayer h4{font-size:13.5px;display:flex;gap:7px}
+.prayer h4 .dot{color:var(--c-pray)}
+.prayer p{font-size:11.5px;color:var(--ink-soft);margin:4px 0 0 17px}
+.addbar{display:flex;gap:8px;padding:13px 16px;border-top:1px solid var(--line-soft)}
+.addbar input{flex:1;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;padding:10px 12px;font-size:13px;font-family:inherit;color:var(--ink)}
+.addbar input:focus{outline:none;border-color:var(--c-pray)}
+.addbar button{background:var(--c-pray);color:#fff;padding:0 16px;border-radius:11px;font-weight:700;font-size:13px}
+
+.section-note{font-size:11px;color:var(--ink-soft);text-align:center;margin:18px 0 4px;font-style:italic;font-family:'Cormorant Garamond',Georgia,serif}
+.pp{text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--ink-soft);font-size:12px;margin-top:24px}
+
+/* buttons */
+.btn-primary{display:block;width:100%;background:#241f1b;color:#efe9e0;border-radius:13px;
+  padding:15px;font-size:14px;font-weight:700;margin-top:16px;letter-spacing:.3px}
+.btn-primary:active{opacity:.9}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:var(--paper);border-radius:11px;padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+
+/* fab */
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;
+  background:#241f1b;color:#efe9e0;width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(43,38,34,.3);
+  max-width:520px}
+@media(min-width:521px){.fab{right:calc(50% - 260px + 18px)}}
+
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:50;max-width:520px;margin:0 auto;
+  background:rgba(240,235,228,.94);backdrop-filter:saturate(140%) blur(12px);
+  border-top:1px solid var(--line);display:flex;
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--ink-soft);font-size:10px;padding:4px 0;position:relative}
+.nav button.on{color:var(--seal)}
+.nav button.on .nd{position:absolute;top:-2px;width:4px;height:4px;border-radius:50%;background:var(--seal)}
+.nav svg{width:23px;height:23px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(43,38,34,.4);display:none;
+  align-items:flex-end;justify-content:center}
+.modal.open{display:flex;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;
+  padding:8px 18px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;
+  animation:slideup .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:40px;height:4px;background:var(--line);border-radius:3px;margin:8px auto 14px}
+.sheet h3{font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:18px;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--ink-soft)}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--paper);
+  border-radius:11px;padding:11px 13px;font-size:14px;font-family:inherit;color:var(--ink)}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--seal)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.chips button.on{background:#241f1b;color:#efe9e0;border-color:#241f1b}
+
+.toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  background:#241f1b;color:#efe9e0;padding:11px 20px;border-radius:30px;font-size:13px;z-index:80;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.del{color:var(--c-friend);font-size:12px;font-weight:600;padding:4px 8px;flex:0 0 auto}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="seal cormorant" id="homeLogo" style="cursor:pointer">I</div>
+  <div class="tt">
+    <h1>이와미자와 선교</h1>
+    <p>Iwamizawa · Hokkaido · Summer 2026</p>
+  </div>
+  <button class="iconbtn" id="roleBtn" title="역할/설정">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H7a1.6 1.6 0 0 0 1-1.5V1a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V7a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+  </button>
+</div>
+
+<!-- ============ HOME ============ -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="issue">Issue 01 · Mission Field</div>
+    <div class="seal2">KCCC<br/>MISSION</div>
+    <h2>26 여름 이와미자와 단기선교</h2>
+    <div class="sub">Hokkaido, Japan</div>
+    <div class="heromid">
+      <div class="heromid-l">
+        <div class="dday cormorant"><small>D—</small><span id="ddayNum">18</span></div>
+        <div class="ddesc" id="ddayDesc">출국까지 18일 남았습니다</div>
+      </div>
+      <div class="hero-weather" id="heroWeather"></div>
+      <div class="hero-roster" id="heroRoster"></div>
+    </div>
+    <div class="legs">
+      <span>Departure&nbsp; <b>2026.07.07</b></span>
+      <span class="traveler" id="traveler">🏠</span>
+      <span><b>2026.07.21</b> &nbsp;Return</span>
+    </div>
+  </div>
+
+  <div id="homeAlerts"></div>
+
+  <div class="verse" id="homeVerse">
+    <span class="bk">📖</span>
+    <div><b>마태복음 28:19</b><p>너희는 가서 모든 민족을 제자로 삼아…</p></div>
+  </div>
+
+  <div class="grid" id="homeGrid"></div>
+
+  <div class="ch"><span class="no">Ch. 01</span><h2 id="homeTodayHead">오늘 일정</h2><span class="all" data-go="schedule">전체 →</span></div>
+  <div class="card" id="homeToday"></div>
+
+  <div class="ch"><span class="no">Ch. 02</span><h2>최근 공지</h2><span class="all" data-go="notices">전체 →</span></div>
+  <div class="card" id="homeNotice"></div>
+
+  <div class="ch"><span class="no">Ch. 03</span><h2>최근 기도제목</h2><span class="all" data-go="prayer">전체 →</span></div>
+  <div class="card" id="homePrayer"></div>
+
+  <div class="pp">— p. 01 —</div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="page" id="schedule">
+  <span class="kicker">Chapter · Schedule</span>
+  <div class="ch"><span class="no">日程</span><h2>일정</h2><button class="all" id="syncBtn" style="background:none;border:none;cursor:pointer;font:inherit;color:var(--seal)">↻ 시트 동기화</button></div>
+  <div class="datestrip" id="dateStrip"></div>
+  <div id="schedHead" style="margin:4px 4px 12px"></div>
+  <div class="card" id="schedList"></div>
+  <div class="section-note">일정 블록을 눌러 상세를 확인하세요</div>
+
+  <div class="ch"><span class="no">人</span><h2 style="font-size:17px">인도 순서</h2><span class="all">기도회 · 라스</span></div>
+  <div class="card" id="rosterList"></div>
+  <div class="section-note">인도자는 시트 「경건회/말씀통독」 탭에서 관리됩니다</div>
+</section>
+
+<!-- ============ NOTICES ============ -->
+<section class="page" id="notices">
+  <span class="kicker">Chapter · Notice</span>
+  <div class="ch"><span class="no">公知</span><h2>공지사항</h2><button class="all" id="noticeAddBtn" style="display:none;background:none;border:none;cursor:pointer;font:inherit;color:var(--seal)">+ 공지 작성</button></div>
+  <div class="seg" id="noticeSeg">
+    <button class="on" data-f="all">전체</button>
+    <button data-f="important">중요 ★</button>
+  </div>
+  <div class="card" id="noticeList"></div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="page" id="stats">
+  <span class="kicker">Chapter · Fruit</span>
+  <div class="ch"><span class="no">統計</span><h2>전도 통계</h2><span class="all" id="statDateLabel"></span></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:6px 8px;margin-bottom:14px;box-shadow:var(--shadow)">
+    <button class="iconbtn" id="statPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <b class="serif" id="statDateBig" style="font-size:15px"></b>
+    <button class="iconbtn" id="statNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div style="margin-bottom:14px"><input id="statName" placeholder="이름 (본인)" autocomplete="off" style="width:100%;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 13px;font-size:14px;font-family:inherit;color:var(--ink)" /></div>
+  <div class="statsum">
+    <h3>✦ 오늘의 팀 열매 합계</h3>
+    <div class="row" id="statSummary"></div>
+  </div>
+  <div class="ch"><span class="no">入力</span><h2>오늘의 통계 입력</h2><span class="all">단위: 명</span></div>
+  <div class="card" id="statInputs"></div>
+  <button class="btn-primary" id="statSave">오늘 통계 저장</button>
+  <div class="ch"><span class="no">累積</span><h2>누적 통계</h2></div>
+  <div class="statsum" style="background:linear-gradient(135deg,#7c5cc4,#5566c9)">
+    <h3>✦ 선교 기간 누적 열매</h3>
+    <div class="row" id="statCumulative"></div>
+  </div>
+</section>
+
+<!-- ============ PRAYER ============ -->
+<section class="page" id="prayer">
+  <span class="kicker">Chapter · Prayer</span>
+  <div class="ch"><span class="no">祈禱</span><h2>기도제목</h2></div>
+  <div style="font-size:12px;color:var(--ink-soft);margin:-6px 4px 12px;font-style:italic" class="cormorant">"쉬지 말고 기도하라" — 데살로니가전서 5:17</div>
+  <div class="ch" style="margin-top:6px"><span class="no">Team</span><h2 style="font-size:16px">팀 기도제목</h2></div>
+  <div class="card" id="teamPrayer"></div>
+  <div class="ch"><span class="no">Mine</span><h2 style="font-size:16px">개인 기도제목</h2></div>
+  <div class="card">
+    <div id="myPrayer"></div>
+    <div class="addbar">
+      <input id="prayerInput" placeholder="기도 제목을 입력하세요" />
+      <button id="prayerAdd">저장</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section class="page" id="library">
+  <span class="kicker">Chapter · Library</span>
+  <div class="ch"><span class="no">資料</span><h2>선교 자료실</h2></div>
+  <div class="card" id="libList"></div>
+  <div class="section-note">자료를 누르면 연동된 페이지가 새 창으로 열립니다</div>
+</section>
+
+<!-- ============ 아침 QT ============ -->
+<section class="page" id="qt">
+  <div class="ch" style="margin-top:6px"><span class="no">QT</span><h2>아침 QT</h2><span class="all" id="qtBack" style="cursor:pointer">← 자료실</span></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:6px 8px;margin-bottom:14px;box-shadow:var(--shadow)">
+    <button class="iconbtn" id="qtPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <b class="serif" id="qtDateBig" style="font-size:15px"></b>
+    <button class="iconbtn" id="qtNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div class="qt-passage" id="qtPassage"></div>
+  <div class="ch"><span class="no">觀</span><h2 style="font-size:16px">관찰 · 요약 · 해석</h2></div>
+  <textarea class="qtarea" id="qt-observe" placeholder="오늘 말씀에서 관찰한 것, 요약, 해석을 적어보세요"></textarea>
+  <div class="ch"><span class="no">應</span><h2 style="font-size:16px">적용 · 기도</h2></div>
+  <textarea class="qtarea" id="qt-apply" placeholder="삶에 적용할 점과 기도를 적어보세요"></textarea>
+  <div class="ch"><span class="no">夜</span><h2 style="font-size:16px">하루를 마치며</h2></div>
+  <div class="qt-q">오늘의 감사제목</div>
+  <textarea class="qtarea" id="qt-thanks" placeholder="오늘 감사한 일들을 적어보세요"></textarea>
+  <div class="qt-q" style="margin-top:14px">오늘 기억에 남는 장면은?</div>
+  <textarea class="qtarea" id="qt-scene" placeholder="기억에 남는 순간을 적어보세요"></textarea>
+  <div class="qt-q" style="margin-top:14px">팀원 · 일본 친구들을 위한 기도제목</div>
+  <textarea class="qtarea" id="qt-prayer" placeholder="팀원과 일본 친구들을 위한 기도제목"></textarea>
+  <button class="btn-primary" id="qtSave">오늘 QT 저장</button>
+  <div class="section-note">작성 내용은 이 기기에 저장됩니다</div>
+</section>
+
+<!-- ============ 인앱 PDF 뷰어 ============ -->
+<section class="page" id="pdfview">
+  <div class="ch" style="margin-top:6px"><span class="no">資</span><h2 id="pdfTitle" style="font-size:18px">자료</h2><span class="all" id="pdfBack" style="cursor:pointer">← 자료실</span></div>
+  <div class="pdfframe-wrap"><iframe id="pdfFrame" class="pdfframe" title="PDF 미리보기"></iframe></div>
+  <div class="section-note">미리보기가 안 보이면 <a id="pdfFallback" target="_blank" rel="noopener" style="color:var(--seal);font-style:normal">전체 화면으로 열기 ↗</a></div>
+</section>
+
+<!-- ============ FRIENDS ============ -->
+<section class="page" id="friends">
+  <span class="kicker">Chapter · People</span>
+  <div class="ch"><span class="no">友</span><h2>만난 친구</h2></div>
+  <div style="font-size:12px;color:var(--ink-soft);margin:-6px 4px 14px" >현지에서 만난 소중한 사람들을 기록하고 함께 기도해요.</div>
+  <div class="card" id="friendList"></div>
+  <div class="section-note">📷 사진은 상대방의 동의를 받은 것만 등록해 주세요</div>
+</section>
+
+<button class="fab" id="fab" style="display:none">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<nav class="nav" id="nav">
+  <button class="on" data-tab="home"><span class="nd"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>홈</button>
+  <button data-tab="schedule">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>일정</button>
+  <button data-tab="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round"/></svg>통계</button>
+  <button data-tab="prayer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-9.3-9C1 8.5 2.5 5 6 5c2 0 3.2 1.2 4 2.3C10.8 6.2 12 5 14 5c3.5 0 5 3.5 3.3 7-2.3 4.5-9.3 9-9.3 9z" transform="translate(1.5 0)"/></svg>기도</button>
+  <button data-tab="friends">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M16 5.2A3 3 0 0 1 16 11M18 20c0-2.4-1-4.3-2.6-5.3" stroke-linecap="round"/></svg>친구</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   STORE — 데이터 레이어 (현재 localStorage, 추후 서버 fetch로 교체)
+   각 메서드는 async 이므로, 서버 연동 시 내부만 fetch()로 바꾸면 됩니다.
+   ============================================================ */
+const Store = (() => {
+  const NS = 'iwm2026:';
+  const mem = {};
+  function read(key, def){
+    if(mem[key] !== undefined) return mem[key];
+    try{ const v = localStorage.getItem(NS+key); return v ? JSON.parse(v) : def; }
+    catch(e){ return def; }
+  }
+  function write(key, val){
+    mem[key] = val;
+    try{ localStorage.setItem(NS+key, JSON.stringify(val)); }catch(e){}
+    return val;
+  }
+  return {
+    async get(key, def){ return read(key, def); },
+    async set(key, val){ write(key, val); remoteSave(key, val); return val; },  // 로컬 저장 + 구글 시트로 전송
+    setLocal(key, val){ return write(key, val); },                              // 로컬만 (원격 미전송)
+  };
+})();
+
+/* ===== 구글 시트 데이터 저장소 (Apps Script 웹앱) — 양방향 동기화 =====
+   입력값(통계·기도제목·친구·인도자)이 시트에 저장되고, 열 때 시트에서 불러옵니다.
+   아래 API_URL 에 배포한 Apps Script 웹앱 주소를 붙여넣으면 활성화됩니다. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbz3Fysoh93AqQ_F8GikUANfMK8NsCpmUEeTEa4luzET92I8nVpqngC9cuZ1ZvQcxtl0/exec';
+const SYNC_KEYS = ['stats','myPrayer','friends','qt'];   // roster는 경건회/말씀통독 탭에서 읽기 전용
+async function remoteSave(key, val){
+  if(!API_URL || !SYNC_KEYS.includes(key) || !navigator.onLine) return;
+  try{ await fetch(API_URL, { method:'POST', body: JSON.stringify({ key, data: val }) }); }catch(e){}
+}
+async function remoteLoad(manual){
+  if(!API_URL || !navigator.onLine){ if(manual) toast(API_URL?'오프라인 상태입니다':'시트 URL(API_URL)이 설정되지 않았습니다'); return; }
+  if(manual) toast('시트에서 불러오는 중…');
+  try{
+    const r = await fetch(API_URL + '?action=load&_=' + Date.now(), { cache:'no-store' });
+    if(!r.ok){ if(manual) toast('불러오기 실패 — 배포/공개 설정 확인'); return; }
+    const data = await r.json();
+    if(Array.isArray(data.friends)){                 // 사진은 기기에만 저장 → 로컬 사진 병합
+      const local = (await Store.get('friends')) || [];
+      const photoById = {}; (Array.isArray(local)?local:[]).forEach(f=>{ if(f && f.photo) photoById[f.id]=f.photo; });
+      data.friends.forEach(f=>{ if(photoById[f.id]) f.photo=photoById[f.id]; });
+    }
+    // 일정·공지는 시트에 내용이 있을 때만 덮어씀 (비어 있으면 기본값 유지)
+    if(data.schedule && Object.keys(data.schedule).length) Store.setLocal('schedule', data.schedule);
+    if(Array.isArray(data.notices)) Store.setLocal('notices', data.notices);   // 시트 그대로 반영(비어 있으면 공지 없음)
+    ['stats','myPrayer','friends','roster','qt'].forEach(k=>{ if(data[k]!=null) Store.setLocal(k, data[k]); });
+    // 전체 다시 그리기
+    renderDday(); renderTraveler(); renderWeather(); renderHeroRoster(); renderHomeGrid(); renderHomeToday(); renderHomeAlerts(); renderHomeNotice(); renderHomePrayer();
+    if(state.tab==='schedule') renderSchedule();
+    if(state.tab==='notices') renderNotices();
+    if(state.tab==='stats') renderStats();
+    if(state.tab==='prayer') renderPrayer();
+    if(state.tab==='friends') renderFriends();
+    if(manual) toast('시트에서 불러왔습니다 ✓');
+  }catch(e){ if(manual) toast('불러오기 오류 (네트워크/CORS)'); }
+}
+
+/* ============================================================
+   SEED DATA
+   ============================================================ */
+const TRIP = { start:'2026-07-02', end:'2026-07-21', departure:'2026-07-07', region:'이와미자와' };
+/* 구글 시트 원본: https://docs.google.com/spreadsheets/d/12V4h-8wyQW9bwIDBd5fwvsDgSQATIIiU_jnMHlC3RSY/edit */
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/12V4h-8wyQW9bwIDBd5fwvsDgSQATIIiU_jnMHlC3RSY/edit';
+const SEED_VERSION = '2026-06-22-sheet-v3';
+const WD = ['일','월','화','수','목','금','토'];
+
+function dateList(){
+  const out=[]; let d=new Date(TRIP.start+'T00:00:00');
+  const end=new Date(TRIP.end+'T00:00:00');
+  while(d<=end){ out.push(fmt(d)); d.setDate(d.getDate()+1); }
+  return out;
+}
+function fmt(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parse(s){ return new Date(s+'T00:00:00'); }
+
+/* 실제 일정 — 구글 시트 "26 여름 이와미자와 선교" 1~3주차 기준 (2026-06-17 동기화)
+   * 시트를 수정하면, 여기 raw 객체를 갱신하거나 추후 시트 자동 연동으로 교체하면 됩니다. */
+function seedSchedule(){
+  const raw = {
+    '2026-07-02':[
+      {time:'07:00', title:'합숙 회관 집결', place:'수원 회관', tag:'합숙', desc:'0주차 합숙 시작 (목)'},
+      {time:'10:00', title:'합숙 OT', place:'수원 회관', tag:'합숙', desc:''},
+      {time:'11:00', title:'일본 선교 교육', place:'수원 회관', tag:'집회', desc:''},
+      {time:'13:30', title:'1차 코리안 나잇 준비', place:'수원 회관', tag:'준비', desc:''},
+      {time:'16:00', title:'목요 채플', place:'수원 회관', tag:'집회', desc:''},
+      {time:'18:30', title:'저녁 식사', place:'수원 회관', tag:'생활', desc:''},
+      {time:'20:00', title:'1차 코리안 나잇 준비', place:'수원 회관', tag:'준비', desc:''},
+      {time:'21:30', title:'기도회', place:'수원 회관', tag:'집회', desc:''},
+      {time:'22:30', title:'나의 라스 준비', place:'수원 회관', tag:'나눔', desc:''},
+    ],
+    '2026-07-03':[
+      {time:'07:00', title:'기상', place:'수원 회관', tag:'생활', desc:''},
+      {time:'08:30', title:'아침 QT', place:'수원 회관', tag:'QT', desc:''},
+      {time:'09:30', title:'2차 코리안 나잇 준비', place:'수원 회관', tag:'준비', desc:''},
+      {time:'12:00', title:'점심 식사', place:'수원 회관', tag:'생활', desc:''},
+      {time:'14:00', title:'2차 코리안 나잇 준비', place:'수원 회관', tag:'준비', desc:''},
+      {time:'18:00', title:'저녁 식사', place:'수원 회관', tag:'생활', desc:''},
+      {time:'20:00', title:'팀빌딩', place:'수원 회관', tag:'나눔', desc:''},
+      {time:'21:00', title:'기도회', place:'수원 회관', tag:'집회', desc:''},
+    ],
+    '2026-07-04':[
+      {time:'07:00', title:'기상', place:'수원 회관', tag:'생활', desc:''},
+      {time:'08:30', title:'아침 QT', place:'수원 회관', tag:'QT', desc:''},
+      {time:'09:30', title:'코리안 나잇 준비', place:'수원 회관', tag:'준비', desc:''},
+      {time:'12:00', title:'점심 식사', place:'수원 회관', tag:'생활', desc:''},
+      {time:'14:00', title:'코리안 나잇 준비', place:'수원 회관', tag:'준비', desc:''},
+      {time:'16:30', title:'귀가', place:'', tag:'이동', desc:'합숙 1차 마무리'},
+    ],
+    '2026-07-05':[
+      {time:'종일', title:'주일 · 개인 휴식', place:'', tag:'생활', desc:'합숙 사이 휴식일 · 다음 합숙 준비'},
+    ],
+    '2026-07-06':[
+      {time:'오후', title:'합숙 재집결 · 출국 준비', place:'수원 회관', tag:'합숙', desc:'2차 합숙 (출국 전날)'},
+      {time:'21:30', title:'기도회 · 취침', place:'수원 회관', tag:'집회', desc:''},
+    ],
+    '2026-07-07':[
+      {time:'04:30', title:'기상 · 짐 정리', place:'수원 회관', tag:'준비', desc:''},
+      {time:'05:30', title:'공항으로 출발', place:'수원 회관 → 인천공항', tag:'이동', desc:'수원 회관 6시 출발'},
+      {time:'07:00', title:'인천공항 집결 · 출국 심사', place:'인천국제공항', tag:'이동', desc:''},
+      {time:'10:10', title:'인천 → 삿포로 출국', place:'ICN → CTS', tag:'이동', desc:'티웨이항공 TW263 (10:10–13:00)'},
+      {time:'13:00', title:'삿포로 도착 · 공항 수속', place:'신치토세 공항', tag:'이동', desc:''},
+      {time:'14:00', title:'이와미자와로 이동', place:'이와미자와', tag:'이동', desc:''},
+      {time:'16:00', title:'오리엔테이션', place:'시온 교회', tag:'집회', desc:''},
+      {time:'18:00', title:'저녁 식사', place:'시온 교회', tag:'생활', desc:''},
+      {time:'20:00', title:'라스(나의 라스) 나눔', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'21:00', title:'기도회 · 나눔 및 공지', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-08':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'07:30', title:'캠퍼스로 이동', place:'이와미자와 교육대', tag:'이동', desc:''},
+      {time:'08:00', title:'땅밟기 기도회', place:'캠퍼스', tag:'집회', desc:''},
+      {time:'09:00', title:'클래스 미팅', place:'캠퍼스', tag:'사역', desc:''},
+      {time:'12:00', title:'점심 식사', place:'', tag:'생활', desc:''},
+      {time:'13:00', title:'친구 사귀기', place:'캠퍼스', tag:'전도', desc:''},
+      {time:'16:00', title:'강의', place:'시온 교회', tag:'집회', desc:''},
+      {time:'17:30', title:'나눔', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'18:30', title:'환영회 & 수요 기도회', place:'현지 교회', tag:'집회', desc:''},
+      {time:'21:00', title:'라스 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-09':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'08:00', title:'캠퍼스로 이동', place:'캠퍼스', tag:'이동', desc:''},
+      {time:'09:00', title:'클래스 미팅 · 친구 사귀기', place:'캠퍼스', tag:'전도', desc:''},
+      {time:'16:00', title:'이벤트 팀별 준비', place:'시온 교회', tag:'준비', desc:''},
+      {time:'17:00', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'18:30', title:'온천', place:'현지 온천', tag:'교제', desc:''},
+      {time:'20:00', title:'쉬는 시간 · 나눔', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'22:30', title:'나눔 및 공지', place:'시온 교회', tag:'나눔', desc:''},
+    ],
+    '2026-07-10':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'09:00', title:'캠퍼스 사역 · 친구 사귀기', place:'캠퍼스', tag:'전도', desc:''},
+      {time:'14:00', title:'휴식', place:'시온 교회', tag:'생활', desc:''},
+      {time:'14:30', title:'1차 코리안 나잇 준비', place:'시온 교회', tag:'준비', desc:''},
+      {time:'16:00', title:'1차 코리안 나잇', place:'캠퍼스', tag:'사역', desc:'한국 문화 교류 행사'},
+      {time:'19:30', title:'이동 · 정리', place:'', tag:'이동', desc:''},
+      {time:'21:00', title:'나눔 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-11':[
+      {time:'09:00', title:'기상 & 세면', place:'시온 교회', tag:'생활', desc:''},
+      {time:'09:30', title:'개인 QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'11:00', title:'점심 식사 · 카페', place:'', tag:'생활', desc:''},
+      {time:'14:00', title:'유스 이벤트 준비', place:'캠퍼스', tag:'준비', desc:''},
+      {time:'15:00', title:'유스 이벤트', place:'캠퍼스', tag:'사역', desc:'현지 청년 대상 이벤트'},
+      {time:'17:00', title:'저녁 식사 (with 친구들)', place:'', tag:'교제', desc:''},
+      {time:'19:30', title:'2차 코리안 나잇 준비', place:'시온 교회', tag:'준비', desc:''},
+      {time:'21:00', title:'나눔 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-12':[
+      {time:'07:00', title:'기상', place:'시온 교회', tag:'생활', desc:''},
+      {time:'08:30', title:'아침 식사 & 정리', place:'시온 교회', tag:'생활', desc:''},
+      {time:'09:30', title:'문화 교류회 준비', place:'', tag:'준비', desc:''},
+      {time:'11:00', title:'성도님들과 교제', place:'현지 교회', tag:'교제', desc:''},
+      {time:'11:30', title:'주일 예배', place:'현지 교회', tag:'예배', desc:''},
+      {time:'13:00', title:'문화 교류회', place:'현지 교회', tag:'사역', desc:''},
+      {time:'16:30', title:'그룹 리트릿', place:'', tag:'나눔', desc:''},
+      {time:'18:00', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'20:00', title:'강의', place:'시온 교회', tag:'집회', desc:''},
+      {time:'22:00', title:'라스 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-13':[
+      {time:'07:00', title:'자유 활동 (휴식)', place:'', tag:'생활', desc:'재충전의 날'},
+      {time:'19:00', title:'일본 대학생 성경공부', place:'캠퍼스', tag:'사역', desc:'저녁은 피자 🍕'},
+    ],
+    '2026-07-14':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'08:00', title:'캠퍼스로 이동', place:'캠퍼스', tag:'이동', desc:''},
+      {time:'09:00', title:'클래스 미팅', place:'캠퍼스', tag:'사역', desc:''},
+      {time:'12:00', title:'점심 식사', place:'', tag:'생활', desc:''},
+      {time:'13:00', title:'친구 사귀기', place:'캠퍼스', tag:'전도', desc:''},
+      {time:'15:00', title:'강의', place:'시온 교회', tag:'집회', desc:''},
+      {time:'16:30', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'18:30', title:'온천', place:'현지 온천', tag:'교제', desc:''},
+      {time:'20:30', title:'나눔', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'21:30', title:'라스 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-15':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'09:00', title:'친구 사귀기', place:'캠퍼스', tag:'전도', desc:''},
+      {time:'15:00', title:'나눔', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'16:00', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'18:30', title:'수요 기도회', place:'현지 교회', tag:'집회', desc:''},
+      {time:'21:00', title:'라스 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-16':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'14:00', title:'전단지 홍보 (어린이 전도)', place:'이와미자와 시내', tag:'전도', desc:''},
+      {time:'16:00', title:'온천', place:'현지 온천', tag:'교제', desc:''},
+      {time:'17:30', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'20:00', title:'라스 · 나눔', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'21:00', title:'기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-17':[
+      {time:'07:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'08:00', title:'2차 코리안 나잇 준비', place:'시온 교회', tag:'준비', desc:''},
+      {time:'09:30', title:'1차 리허설', place:'시온 교회', tag:'준비', desc:''},
+      {time:'13:00', title:'2차 리허설', place:'시온 교회', tag:'준비', desc:''},
+      {time:'14:00', title:'최종 준비', place:'시온 교회', tag:'준비', desc:''},
+      {time:'16:00', title:'휴식', place:'', tag:'생활', desc:''},
+      {time:'21:00', title:'나눔 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-18':[
+      {time:'07:00', title:'기상', place:'시온 교회', tag:'생활', desc:''},
+      {time:'08:00', title:'아침 식사 & QT', place:'시온 교회', tag:'QT', desc:''},
+      {time:'09:00', title:'어린이 이벤트 준비', place:'캠퍼스', tag:'준비', desc:''},
+      {time:'10:00', title:'어린이 이벤트', place:'캠퍼스', tag:'사역', desc:'어린이 대상 전도 이벤트'},
+      {time:'12:30', title:'점심 식사', place:'', tag:'생활', desc:''},
+      {time:'14:00', title:'친구들과 약속 만남', place:'', tag:'교제', desc:''},
+      {time:'16:30', title:'2차 코리안 나잇', place:'캠퍼스', tag:'사역', desc:'복음 전달 행사'},
+      {time:'17:30', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'19:30', title:'라스', place:'시온 교회', tag:'나눔', desc:''},
+      {time:'21:30', title:'기도회 · 공지', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-19':[
+      {time:'07:00', title:'기상', place:'시온 교회', tag:'생활', desc:''},
+      {time:'08:30', title:'아침 식사 & 정리', place:'시온 교회', tag:'생활', desc:''},
+      {time:'09:30', title:'문화 교류회 준비', place:'', tag:'준비', desc:''},
+      {time:'11:00', title:'성도님들과 교제', place:'현지 교회', tag:'교제', desc:''},
+      {time:'11:30', title:'주일 예배', place:'현지 교회', tag:'예배', desc:''},
+      {time:'13:00', title:'바베큐 파티', place:'', tag:'교제', desc:''},
+      {time:'16:30', title:'온천', place:'현지 온천', tag:'교제', desc:''},
+      {time:'18:00', title:'저녁 식사', place:'', tag:'생활', desc:''},
+      {time:'20:00', title:'강의', place:'시온 교회', tag:'집회', desc:''},
+      {time:'22:00', title:'라스 · 기도회', place:'시온 교회', tag:'집회', desc:''},
+    ],
+    '2026-07-20':[
+      {time:'07:00', title:'기상', place:'시온 교회', tag:'생활', desc:''},
+      {time:'09:30', title:'최종 정리 · 짐 정리', place:'시온 교회', tag:'준비', desc:''},
+      {time:'10:30', title:'삿포로로 이동', place:'삿포로', tag:'이동', desc:'In Sapporo City'},
+    ],
+    '2026-07-21':[
+      {time:'07:00', title:'삿포로 시내', place:'삿포로', tag:'이동', desc:'In Sapporo City'},
+      {time:'12:30', title:'공항 이동', place:'신치토세 공항', tag:'이동', desc:''},
+      {time:'13:30', title:'신치토세 공항 수속', place:'신치토세 공항', tag:'이동', desc:''},
+      {time:'16:00', title:'삿포로 → 인천 출국', place:'CTS → ICN', tag:'이동', desc:'제주항공 7C1504 (16:00–19:10)'},
+      {time:'19:10', title:'인천국제공항 도착 후 해산', place:'인천국제공항', tag:'이동', desc:'감사로 마무리 🙏'},
+    ],
+  };
+  const data = {};
+  Object.keys(raw).forEach(ds=>{ data[ds] = raw[ds].map((e,j)=>({id:ds+'-'+j, ...e})); });
+  return data;
+}
+
+const SEED = {
+  notices: [],   // 샘플 없음 — 시트 홈 탭의 실제 공지만 표시
+  teamPrayer: [
+    {h:'현지 학생들', b:'하나님을 알지 못하는 학생들이 복음을 듣고, 예수님을 인격적으로 만나도록 기도해 주세요.'},
+    {h:'캠퍼스 전도와 사역', b:'준비된 프로그램과 만남 속에서 성령께서 역사하시고, 복음의 문이 열리도록 기도해 주세요.'},
+    {h:'언어의 장벽', b:'소통의 어려움 속에서도 사랑과 이해가 넘치게 하시고, 복음이 온전히 전해지도록 도와주세요.'},
+    {h:'선교팀의 안전', b:'이동과 사역, 일상 가운데 하나님께서 지켜주시고 모든 위험에서 보호해 주시도록 기도해 주세요.'},
+    {h:'팀의 연합과 섬김', b:'마음을 하나로 모아 서로를 사랑하고 섬기며, 주님의 기쁨이 되는 팀이 되게 해 주세요.'},
+  ],
+  /* 연동 링크 — 아래 url 값만 실제 주소로 바꾸면 됩니다 */
+  library: [
+    {ic:'📖', color:'var(--c-notice)', title:'선교 핸드북', desc:'26 여름 이와미자와 단기선교 핸드북 (PDF)', type:'PDF', tcolor:'#d6453f', url:'handbook.pdf'},
+    {ic:'🌅', color:'var(--c-gold)', title:'아침 QT 말씀', desc:'날짜별 경건회 말씀·통독·나눔을 앱에서 바로 작성', type:'QT', tcolor:'#b08a3e', page:'qt'},
+    {ic:'📋', color:'var(--c-sched)', title:'단기선교 개관', desc:'수원지구 단기선교 지침 · 단기선교 개관', type:'PDF', tcolor:'#d6453f', url:'gaegwan.pdf'},
+    {ic:'📜', color:'var(--c-pray)', title:'수원 단기선교 10계명', desc:'단기선교사가 지켜야 할 10가지 계명', type:'PDF', tcolor:'#d6453f', url:'ten_rules.pdf'},
+    {ic:'🗣️', color:'var(--c-stat)', title:'언어교육 · 찬양', desc:'자기소개·전도 회화·찬양 (일본어)', type:'PDF', tcolor:'#d6453f', url:'language.pdf'},
+    {ic:'📁', color:'var(--c-sched)', title:'구글 드라이브', desc:'선교 자료·문서·사진을 모아두는 공유 드라이브', type:'Drive', tcolor:'#1a73e8', url:'https://drive.google.com/drive/folders/0AAY5dYP3-bZeUk9PVA'},
+    {ic:'💬', color:'var(--c-stat)', title:'네이버 밴드', desc:'팀 공지·소통·실시간 나눔 공간', type:'BAND', tcolor:'#00c73c', url:'https://band.us/'},
+    {ic:'📊', color:'var(--c-gold)', title:'구글 시트 (선교 일정)', desc:'명단·통계·일정 원본 시트 — 앱 일정의 출처', type:'Sheets', tcolor:'#0f9d58', url:SHEET_URL},
+  ],
+  friends: [
+    {id:'f1', name:'Yuki Tanaka', flag:'🇯🇵', country:'일본', major:'국제관계학', memo:'영어 공부를 열심히 하고 있어요. 여행과 음악을 좋아해요!', prayer:'진로와 가족의 믿음을 위해 기도해 주세요.', photo:''},
+    {id:'f2', name:'Sora Ito', flag:'🇯🇵', country:'일본', major:'컴퓨터공학', memo:'밝고 긍정적이며 게임 개발에 관심이 많아요.', prayer:'진로와 신앙의 균형을 위해 기도해 주세요.', photo:''},
+  ],
+};
+
+const STAT_DEFS = [
+  {key:'contact', ic:'👥', color:'var(--c-sched)', name:'접촉', desc:'새롭게 만나 대화를 시작한 사람 수'},
+  {key:'gospel', ic:'📣', color:'var(--c-stat)', name:'전도', desc:'복음/간증을 구체적으로 전한 사람 수'},
+  {key:'spiritual', ic:'💬', color:'var(--c-notice)', name:'영적 대화', desc:'신앙·삶·하나님에 대한 의미 있는 대화 수'},
+  {key:'decision', ic:'❤️', color:'var(--c-friend)', name:'영접', desc:'영접기도 또는 예수님 영접 결단 수'},
+  {key:'attend', ic:'📅', color:'var(--c-pray)', name:'집회 참석', desc:'초청 행사/집회에 참석한 사람 수'},
+  {key:'connect', ic:'🔗', color:'var(--c-gold)', name:'현지 연결', desc:'현지 교회/담당자와 연결된 사람 수'},
+];
+
+/* ============================================================
+   APP STATE + INIT
+   ============================================================ */
+/* ============================================================
+   구글 시트 실시간 동기화 — 온라인일 때만 읽고, 받은 뒤 캐시(오프라인) 사용.
+   * 일정 탭만 읽습니다(비상연락망 등 개인정보 탭은 읽지 않음).
+   ============================================================ */
+const SHEET_ID = '12V4h-8wyQW9bwIDBd5fwvsDgSQATIIiU_jnMHlC3RSY';
+const SHEET_TABS = ['합숙 시간표','1주차 시간표','2주차 시간표','3주차 시간표'];
+const gvizUrl = tab => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+function parseCSV(text){
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else { if(c==='"') q=true; else if(c===','){ row.push(cur); cur=''; }
+      else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+      else if(c==='\r'){} else cur+=c; } }
+  row.push(cur); rows.push(row); return rows;
+}
+function _dayFromHeader(cell){
+  let m=/(\d{1,2})\s*[일월화수목금토]/.exec(cell||''); if(m) return +m[1];
+  m=/(\d{1,2})\s*(Sun|Mon|Tue|Wed|Thu|Fri|Sat)/i.exec(cell||''); return m? +m[1]: null;
+}
+function _isTimeCell(c){ return /^\s*\d{1,2}:\d{2}\s*$/.test(c||''); }
+function _normTime(c){ const m=/(\d{1,2}):(\d{2})/.exec(c||''); return m? (m[1].padStart(2,'0')+':'+m[2]) : (c||'').trim(); }
+function _tagFor(t){
+  if(/QT|큐티/.test(t)) return 'QT';
+  if(/예배/.test(t)) return '예배';
+  if(/기도회|채플|집회|환영회/.test(t)) return '집회';
+  if(/이벤트|코리안 나잇|성경공부|사역/.test(t)) return '사역';
+  if(/전도|친구|캠퍼스|클래스|홍보|땅밟기/.test(t)) return '전도';
+  if(/식사|점심|저녁|아침|카페|식사/.test(t)) return '생활';
+  if(/이동|공항|출발|도착|Sapporo|삿포로|귀가|회관으로/.test(t)) return '이동';
+  if(/나눔|라스|교제|온천|팀빌딩|리트릿|성도/.test(t)) return '나눔';
+  if(/기상|취침|휴식|정리|준비|세면/.test(t)) return '준비';
+  return '';
+}
+function parseGrid(rows){
+  const events=[]; let colDay={};
+  rows.forEach(row=>{
+    const dayCols={}; let dc=0;
+    row.forEach((cell,idx)=>{ const d=_dayFromHeader(cell); if(d){ dayCols[idx]=d; dc++; } });
+    const hasTimeLabel=row.some(c=>/^\s*(시간|Time)\s*$/.test(c));
+    if((dc>=1 && hasTimeLabel) || dc>=2){ colDay=dayCols; return; }
+    const timeCols=[]; row.forEach((cell,idx)=>{ if(_isTimeCell(cell)) timeCols.push(idx); });
+    if(!timeCols.length) return;
+    timeCols.forEach((tc,ti)=>{
+      const nextTc = timeCols[ti+1]!=null? timeCols[ti+1] : Infinity;
+      const tm=_normTime(row[tc]);
+      Object.keys(colDay).forEach(ci=>{ ci=+ci;
+        if(ci>tc && ci<nextTc){
+          const title=(row[ci]||'').replace(/\s*\n\s*/g,' ').trim();
+          if(title){ const day=colDay[ci];
+            if(day>=2 && day<=21) events.push({date:'2026-07-'+String(day).padStart(2,'0'), time:tm, title, tag:_tagFor(title)}); }
+        }
+      });
+    });
+  });
+  return events;
+}
+async function syncSchedule(manual){
+  if(!navigator.onLine){ if(manual) toast('오프라인 상태입니다'); return false; }
+  if(manual) toast('시트 동기화 중…');
+  let merged = JSON.parse(JSON.stringify((await Store.get('schedule'))||{}));
+  let got=0;
+  for(const tab of SHEET_TABS){
+    let csv=null;
+    try{ const r=await fetch(gvizUrl(tab),{cache:'no-store'}); if(r.ok) csv=await r.text(); }catch(e){}
+    if(!csv || /<!DOCTYPE|<html/i.test(csv)) continue;
+    const byDate={};
+    parseGrid(parseCSV(csv)).forEach(e=>{ (byDate[e.date]=byDate[e.date]||[]).push(e); });
+    Object.keys(byDate).forEach(ds=>{
+      byDate[ds].sort((a,b)=>_toMin(a.time)-_toMin(b.time));
+      merged[ds]=byDate[ds].map((e,j)=>({id:ds+'-'+j, time:e.time, title:e.title, place:'', tag:e.tag||'', desc:''}));
+      got++;
+    });
+  }
+  if(got>0){
+    await Store.set('schedule', merged); await Store.set('lastSync', Date.now());
+    if(state.tab==='schedule') renderSchedule();
+    renderHomeToday(); renderHeroRoster();
+    if(manual) toast(`시트 동기화 완료 ✓ (${got}일 갱신)`);
+    return true;
+  }
+  if(manual) toast('동기화 실패 — 시트 공개 설정을 확인하세요');
+  return false;
+}
+
+let state = { tab:'home', schedDate:null, statDate:null, noticeFilter:'all', role:'학생' };
+
+async function initData(){
+  // 시드/기본값은 로컬만(setLocal) — 원격 시트로 덮어쓰지 않도록
+  if(!(await Store.get('schedule')) || (await Store.get('seedVersion'))!==SEED_VERSION){
+    Store.setLocal('schedule', seedSchedule()); Store.setLocal('seedVersion', SEED_VERSION);
+  }
+  if(!(await Store.get('notices'))) Store.setLocal('notices', SEED.notices);
+  if(!(await Store.get('friends'))) Store.setLocal('friends', SEED.friends);
+  if(!(await Store.get('myPrayer'))) Store.setLocal('myPrayer', []);
+  if(!Array.isArray(await Store.get('stats'))) Store.setLocal('stats', []);   // 사람별 통계 = 배열
+  if(!Array.isArray(await Store.get('qt'))) Store.setLocal('qt', []);         // 사람별 QT = 배열
+  if(!(await Store.get('roster'))) Store.setLocal('roster', {});
+  if(!(await Store.get('ackNotices'))) Store.setLocal('ackNotices', []);
+  state.role = (await Store.get('role')) || '학생';
+}
+
+const todayStr = (()=>{ const d=new Date(); return fmt(d); })();
+function dayLabel(ds){
+  if(ds < TRIP.departure) return '합숙';
+  const n = Math.round((parse(ds)-parse(TRIP.departure))/86400000)+1;
+  return '선교 '+n+'일';
+}
+function clampTripDate(s){
+  const dl=dateList();
+  if(dl.includes(s)) return s;
+  if(parse(s) < parse(TRIP.start)) return TRIP.start;
+  if(parse(s) > parse(TRIP.end)) return TRIP.start;
+  return TRIP.start;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
+function tint(c){ return `background:color-mix(in srgb, ${c} 16%, var(--paper));color:${c}`; }
+
+/* ============================================================
+   RENDER: HOME
+   ============================================================ */
+/* 이와미자와(홋카이도) 날씨 — Open-Meteo(무료·키 없음), 받은 값은 캐시해 오프라인 표시 */
+const IWAMIZAWA = { lat:43.196, lon:141.776 };
+function wxInfo(c){
+  if(c===0) return {ic:'☀️', desc:'맑음'};
+  if(c<=2) return {ic:'🌤️', desc:'대체로 맑음'};
+  if(c===3) return {ic:'☁️', desc:'흐림'};
+  if(c===45||c===48) return {ic:'🌫️', desc:'안개'};
+  if(c>=51&&c<=57) return {ic:'🌦️', desc:'이슬비'};
+  if(c>=61&&c<=67) return {ic:'🌧️', desc:'비'};
+  if(c>=71&&c<=77) return {ic:'🌨️', desc:'눈'};
+  if(c>=80&&c<=82) return {ic:'🌦️', desc:'소나기'};
+  if(c>=85&&c<=86) return {ic:'❄️', desc:'눈'};
+  if(c>=95) return {ic:'⛈️', desc:'뇌우'};
+  return {ic:'🌡️', desc:''};
+}
+function paintWeather(box, wx){
+  if(!wx || wx.temp==null){ box.innerHTML=''; return; }
+  const w=wxInfo(wx.code);
+  box.innerHTML=`<div class="wx-ic">${w.ic}</div><div class="wx-temp">${wx.temp}°</div><div class="wx-desc">${w.desc}</div><div class="wx-hl">↑${wx.hi}° ↓${wx.lo}°</div>`;
+}
+async function renderWeather(){
+  const box=$('#heroWeather'); if(!box) return;
+  const cached=await Store.get('weather');
+  if(cached) paintWeather(box, cached);
+  if(!navigator.onLine) return;
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${IWAMIZAWA.lat}&longitude=${IWAMIZAWA.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1`;
+    const r=await fetch(u,{cache:'no-store'}); if(!r.ok) return;
+    const d=await r.json();
+    const wx={ temp:Math.round(d.current.temperature_2m), code:d.current.weather_code,
+      hi:Math.round(d.daily.temperature_2m_max[0]), lo:Math.round(d.daily.temperature_2m_min[0]), ts:Date.now() };
+    Store.setLocal('weather', wx); paintWeather(box, wx);
+  }catch(e){}
+}
+function renderDday(){
+  const dep = parse(TRIP.departure), now=new Date(); now.setHours(0,0,0,0);
+  const diff = Math.round((dep-now)/86400000);
+  const num = $('#ddayNum'), desc=$('#ddayDesc');
+  if(diff>0){ num.textContent=diff; desc.textContent=`출국까지 ${diff}일 남았습니다`; }
+  else if(diff===0){ num.innerHTML='<small>DAY</small>'; desc.textContent='오늘 출국합니다! 🙏'; }
+  else { const e=parse(TRIP.end); if(now<=e){ num.innerHTML='+'+Math.abs(diff); desc.textContent='선교 진행 중입니다'; } else { num.innerHTML='✓'; desc.textContent='선교를 마쳤습니다. 감사합니다'; } }
+}
+
+/* 하단 선: 7/7 전엔 집(🏠), 7/7~7/21 비행기(✈️)가 왼→오른쪽으로 이동, 이후 도착(🏠 오른쪽) */
+function renderTraveler(){
+  const t=$('#traveler'); if(!t) return;
+  const dep=parse(TRIP.departure), ret=parse(TRIP.end);
+  const now=new Date(); now.setHours(0,0,0,0);
+  if(now < dep){ t.textContent='🏠'; t.classList.remove('plane'); t.style.left='0px'; return; }
+  if(now > ret){ t.textContent='🏠'; t.classList.remove('plane'); t.style.left='calc(100% - 20px)'; return; }
+  const p=(now-dep)/(ret-dep);            // 7/7=0 … 7/21=1
+  t.textContent='✈️'; t.classList.add('plane');
+  t.style.left=`calc(${p} * (100% - 20px))`;
+}
+const TILES = [
+  {tab:'notices', name:'공지', sub:'Notice', ic:'📣', color:'var(--c-notice)'},
+  {tab:'schedule', name:'일정', sub:'Schedule', ic:'📅', color:'var(--c-sched)'},
+  {tab:'stats', name:'통계', sub:'Fruit', ic:'📊', color:'var(--c-stat)'},
+  {tab:'prayer', name:'기도', sub:'Prayer', ic:'🙏', color:'var(--c-pray)'},
+  {tab:'library', name:'자료', sub:'Library', ic:'📂', color:'var(--c-lib)'},
+  {tab:'friends', name:'친구', sub:'People', ic:'🤝', color:'var(--c-friend)'},
+];
+function renderHomeGrid(){
+  const g=$('#homeGrid'); g.innerHTML='';
+  TILES.forEach(t=>{
+    const b=el(`<button class="tile"><div class="ic" style="${tint(t.color)}"><span style="font-size:21px">${t.ic}</span></div><span>${t.name}</span><small>${t.sub}</small></button>`);
+    b.onclick=()=>go(t.tab); g.appendChild(b);
+  });
+}
+async function renderHomeToday(){
+  const sched = await Store.get('schedule');
+  const box=$('#homeToday'); const head=$('#homeTodayHead');
+  let day=null, label='오늘 일정';
+  if(sched[todayStr]){ day=todayStr; label='오늘 일정'; }
+  else {
+    const up = dateList().find(ds=>ds>=todayStr && sched[ds]);
+    if(up){ day=up; const d=parse(up); label=`다가오는 일정 · ${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; }
+    else label='일정';
+  }
+  if(head) head.textContent=label;
+  const list = day ? (sched[day]||[]).slice(0,4) : [];
+  if(!list.length){ box.innerHTML='<div class="empty">— 표시할 일정이 없습니다 —</div>'; return; }
+  box.innerHTML='';
+  list.forEach(e=>box.appendChild(el(`<div class="tl-item"><div class="tl-time">${e.time}</div><div class="tl-body"><h4>${escapeHtml(e.title)}</h4><p>📍 ${escapeHtml(e.place||'미정')}</p></div></div>`)));
+}
+function sortByDateDesc(arr){ return (arr||[]).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))); }
+function noticeKey(n){ return (n.title||'')+'|'+(n.date||''); }
+async function renderHomeNotice(){
+  const ns = sortByDateDesc(await Store.get('notices')); const box=$('#homeNotice'); box.innerHTML='';
+  if(!ns.length){ box.innerHTML='<div class="empty">— 공지가 없습니다 —</div>'; return; }
+  ns.slice(0,3).forEach(n=>box.appendChild(el(`<div class="notice"><div class="nic" style="${tint(n.color)}">📣</div><div class="ntx"><span class="badge" style="${tint(n.color)}">${escapeHtml(n.cat||'')}</span><h4>${escapeHtml(n.title||'')}</h4></div><div class="dt">${n.date?String(n.date).slice(5).replace('-','.'):''}</div></div>`)));
+}
+/* 새 공지 배너 (말씀 자리 위). 체크(✓)하면 이 기기의 배너에서만 사라지고, 최근 공지·공지 탭에는 유지 */
+async function renderHomeAlerts(){
+  const box=$('#homeAlerts'); if(!box) return;
+  const notices=sortByDateDesc(await Store.get('notices'));
+  const ack=(await Store.get('ackNotices'))||[];
+  const list=notices.filter(n=>ack.indexOf(noticeKey(n))<0);
+  const verse=$('#homeVerse'); if(verse) verse.style.display = list.length ? 'none' : '';  // 공지 있으면 말씀 숨김
+  box.innerHTML='';
+  if(!list.length) return;
+  const n=list[0]; const more=list.length-1;   // 한 번에 하나만 (스택 맨 위)
+  const wrap=el(`<div class="alertstack ${more>0?'stacked':''}"></div>`);
+  const card=el(`<div class="alertcard"><div class="ac-body"><span class="badge" style="${tint(n.color||'var(--c-notice)')}">📣 새 공지${n.cat?' · '+escapeHtml(n.cat):''}</span>${more>0?`<span class="badge" style="background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line);margin-left:5px">+${more}</span>`:''}<h4>${escapeHtml(n.title||'')}</h4><p>${escapeHtml(n.body||'')}</p></div><button class="ac-check" title="확인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></button></div>`);
+  card.querySelector('.ac-check').onclick=async()=>{
+    const a=(await Store.get('ackNotices'))||[]; if(a.indexOf(noticeKey(n))<0) a.push(noticeKey(n));
+    Store.setLocal('ackNotices', a); renderHomeAlerts();
+  };
+  wrap.appendChild(card); box.appendChild(wrap);
+}
+async function renderHomePrayer(){
+  const mine = await Store.get('myPrayer'); const box=$('#homePrayer');
+  const team = SEED.teamPrayer.slice(0,2);
+  box.innerHTML='';
+  team.forEach(p=>box.appendChild(el(`<div class="prayer"><h4><span class="dot">●</span>${p.h}</h4></div>`)));
+  if(mine.length) mine.slice(0,2).forEach(p=>box.appendChild(el(`<div class="prayer"><h4><span class="dot" style="color:var(--seal)">●</span>${escapeHtml(p.text)}</h4></div>`)));
+}
+
+/* ============================================================
+   RENDER: SCHEDULE
+   ============================================================ */
+async function renderSchedule(){
+  if(!state.schedDate){ state.schedDate = dateList().includes(todayStr)? todayStr : TRIP.start; }
+  const strip=$('#dateStrip'); strip.innerHTML='';
+  dateList().forEach((ds,i)=>{
+    const d=parse(ds); const on = ds===state.schedDate;
+    const chip=el(`<button class="dchip ${on?'on':''}"><small>${WD[d.getDay()]}</small><b class="cormorant">${d.getDate()}</b><span class="dd">${dayLabel(ds)}</span></button>`);
+    chip.onclick=()=>{ state.schedDate=ds; renderSchedule(); };
+    strip.appendChild(chip);
+    if(on) setTimeout(()=>{ if(chip.scrollIntoView) chip.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); },0);
+  });
+  const d=parse(state.schedDate); const idx=dateList().indexOf(state.schedDate)+1;
+  const sched=await Store.get('schedule');
+  $('#schedHead').innerHTML=`<div style="font-family:'Nanum Myeongjo','AppleMyungjo','Noto Serif KR',serif;font-size:17px">7월 ${d.getDate()}일 <span style="color:var(--ink-soft);font-size:13px">(${WD[d.getDay()]})</span></div><div class="cormorant" style="font-style:italic;color:var(--seal);font-size:12px">${dayLabel(state.schedDate)} · ${sched[state.schedDate]?sched[state.schedDate].length:0}개 일정</div>`;
+  const list=sched[state.schedDate]||[];
+  const box=$('#schedList'); box.innerHTML='';
+  if(!list.length){ box.innerHTML='<div class="empty">— 등록된 일정이 없습니다 —</div>'; return; }
+  list.forEach(e=>{
+    const it=el(`<div class="tl-item" data-time="${e.time}"><div class="tl-time">${e.time}</div><div class="tl-body"><h4>${escapeHtml(e.title)}</h4>${e.place?`<p>📍 ${escapeHtml(e.place)}</p>`:''}<span class="tl-tag">${e.tag||''}</span></div></div>`);
+    it.onclick=()=>openScheduleDetail(e); box.appendChild(it);
+  });
+  box.insertAdjacentHTML('beforeend','<div class="nowmark" style="display:none"><span class="ch-ava"><span class="face">🚶</span></span><span class="nowline"></span><span class="nowtime"></span></div>');
+  setTimeout(updateCharacter,40);
+  if(window._schedTimer) clearInterval(window._schedTimer);
+  window._schedTimer=setInterval(updateCharacter,20000);
+  renderRoster();
+}
+/* 히어로(D-day 카드) 안 오른쪽에 오늘/다가오는 인도자 표시 */
+async function renderHeroRoster(){
+  const box=$('#heroRoster'); if(!box) return;
+  const sched=await Store.get('schedule'); const roster=(await Store.get('roster'))||{};
+  const days=dateList().filter(ds=>(sched[ds]||[]).some(e=>/기도회|라스/.test(e.title)));
+  if(!days.length){ box.innerHTML=''; return; }
+  const target = days.find(ds=>ds>=todayStr) || days[days.length-1];
+  const lab = target===todayStr ? '오늘' : (target>todayStr ? '다가오는' : '최근');
+  const d=parse(target); const r=roster[target]||{};
+  const pn = r.prayer? `<span class="hr-n">${escapeHtml(r.prayer)}</span>` : '<span class="hr-n empty">미정</span>';
+  const rn = r.ras?    `<span class="hr-n">${escapeHtml(r.ras)}</span>`    : '<span class="hr-n empty">미정</span>';
+  box.innerHTML=`<div class="hr-day">${lab} 인도 · ${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})</div><div class="hr-line"><span class="hr-k pray">기도회</span>${pn}</div><div class="hr-line"><span class="hr-k ras">라스</span>${rn}</div>`;
+}
+/* 인도 순서: 날짜별 기도회 인도자 · 라스 발표자 (경건회/말씀통독 탭에서 읽기 전용) */
+async function renderRoster(){
+  const box=$('#rosterList'); if(!box) return;
+  const sched=await Store.get('schedule'); const roster=(await Store.get('roster'))||{};
+  const days=dateList().filter(ds=>(sched[ds]||[]).some(e=>/기도회|라스/.test(e.title)));
+  box.innerHTML='';
+  if(!days.length){ box.innerHTML='<div class="empty">— 기도회·라스 일정이 없습니다 —</div>'; return; }
+  days.forEach(ds=>{
+    const d=parse(ds); const r=roster[ds]||{};
+    const pray = r.prayer? `<span class="rn">${escapeHtml(r.prayer)}</span>` : '<span class="rn empty">미정</span>';
+    const ras  = r.ras?    `<span class="rn">${escapeHtml(r.ras)}</span>`    : '<span class="rn empty">미정</span>';
+    const row=el(`<div class="roster"><div class="rdate"><b>${d.getMonth()+1}/${d.getDate()}</b><small>${WD[d.getDay()]}</small></div><div class="rassign"><div class="rline"><span class="rk pray">기도회</span>${pray}</div><div class="rline"><span class="rk ras">라스</span>${ras}</div></div><svg class="redit" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg></div>`);
+    box.appendChild(row);
+  });
+}
+async function openRosterEdit(ds){
+  const roster=(await Store.get('roster'))||{}; const r=roster[ds]||{}; const d=parse(ds);
+  openSheet(`<h3>${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]}) 인도자</h3>
+    <div class="field"><label>🙏 기도회 인도자</label><input id="r-pray" value="${escapeHtml(r.prayer||'')}" placeholder="이름을 입력하세요" /></div>
+    <div class="field"><label>🎤 라스 발표자</label><input id="r-ras" value="${escapeHtml(r.ras||'')}" placeholder="이름을 입력하세요" /></div>
+    <button class="btn-primary" id="r-save">저장하기</button>`);
+  $('#r-save').onclick=async()=>{
+    const rr=(await Store.get('roster'))||{};
+    rr[ds]={prayer:$('#r-pray').value.trim(), ras:$('#r-ras').value.trim()};
+    await Store.set('roster',rr); closeSheet(); renderRoster(); renderHeroRoster(); toast('인도자를 저장했습니다 ✓');
+  };
+}
+/* 현재 시각에 맞춰 캐릭터를 타임라인 위에 배치 (시간이 지나면 아래로 내려옴) */
+function _toMin(t){ const m=/^(\d{1,2}):(\d{2})$/.exec(t||''); return m? (+m[1])*60+(+m[2]) : null; }
+function updateCharacter(){
+  const box=document.getElementById('schedList'); if(!box) return;
+  const mark=box.querySelector('.nowmark'); if(!mark) return;
+  if(!document.getElementById('schedule').classList.contains('active')) return;
+  box.querySelectorAll('.tl-item.current').forEach(e=>e.classList.remove('current'));
+  // 오늘 날짜인 일정에서만 시간 아이콘 표시
+  if(state.schedDate !== todayStr){ mark.style.display='none'; return; }
+  const items=[...box.querySelectorAll('.tl-item')].map(it=>({el:it,min:_toMin(it.dataset.time)})).filter(x=>x.min!=null);
+  if(items.length<2){ mark.style.display='none'; return; }
+  mark.style.display='block';
+  const now=new Date(); const nm=now.getHours()*60+now.getMinutes();
+  const cen=el2=>el2.offsetTop+el2.offsetHeight/2;
+  const first=items[0], last=items[items.length-1]; let top, cur;
+  if(nm<=first.min){ top=cen(first.el); cur=first.el; }
+  else if(nm>=last.min){ top=cen(last.el); cur=last.el; }
+  else { for(let k=0;k<items.length-1;k++){ const a=items[k], b=items[k+1];
+    if(nm>=a.min && nm<=b.min){ const f=(nm-a.min)/((b.min-a.min)||1); top=cen(a.el)+(cen(b.el)-cen(a.el))*f; cur=f<0.5?a.el:b.el; break; } } }
+  if(cur) cur.classList.add('current');
+  mark.style.top=top+'px';
+  mark.querySelector('.nowtime').textContent='현재 '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+}
+function openScheduleDetail(e){
+  openSheet(`<h3>${escapeHtml(e.title)}</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="tl-tag">${e.tag||'일정'}</span>
+      <span class="tl-tag" style="${tint('var(--seal)')}">⏰ ${e.time}</span>
+    </div>
+    <div class="field"><label>장소</label><div style="font-size:14px">📍 ${escapeHtml(e.place||'미정')}</div></div>
+    ${e.desc?`<div class="field"><label>상세 설명</label><div style="font-size:13.5px;color:var(--ink-soft);line-height:1.6">${escapeHtml(e.desc)}</div></div>`:''}
+    <button class="btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="closeSheet()">닫기</button>`);
+}
+
+/* ============================================================
+   RENDER: NOTICES
+   ============================================================ */
+function isAdmin(){ return state.role==='간사' || state.role==='선교 팀장' || state.role==='학생팀장'; }  // 공지 작성·삭제 권한
+async function postNotice(n){
+  if(!API_URL){ toast('시트 연결이 필요합니다'); return false; }
+  if(!navigator.onLine){ toast('오프라인 상태입니다'); return false; }
+  try{ await fetch(API_URL, { method:'POST', body: JSON.stringify({ key:'notices', data:n }) }); return true; }
+  catch(e){ return false; }
+}
+async function deleteNoticeRemote(n){
+  if(!window.confirm('이 공지를 삭제할까요?\n\n' + (n.title||''))) return;
+  if(!API_URL || !navigator.onLine){ toast('시트 연결이 필요합니다'); return; }
+  toast('공지 삭제 중…');
+  try{ await fetch(API_URL, { method:'POST', body: JSON.stringify({ key:'noticeDelete', data:{ title:n.title, date:n.date, body:n.body } }) }); }
+  catch(e){ toast('삭제 실패'); return; }
+  await remoteLoad(); if(state.tab==='notices') renderNotices(); toast('공지를 삭제했습니다');
+}
+function openNoticeForm(){
+  openSheet(`<h3>공지 작성</h3>
+    <div class="field"><label>카테고리</label><input id="nf-cat" placeholder="예: 안내 / 긴급 / 준비" value="안내" /></div>
+    <div class="field"><label>제목</label><input id="nf-title" placeholder="공지 제목" /></div>
+    <div class="field"><label>내용</label><textarea id="nf-body" placeholder="공지 내용"></textarea></div>
+    <div class="field"><label>날짜</label><input id="nf-date" type="date" value="${todayStr}" /></div>
+    <div class="field"><label style="display:flex;align-items:center;gap:7px;cursor:pointer"><input type="checkbox" id="nf-imp" style="width:auto;margin:0" /> 중요 공지로 표시 (★)</label></div>
+    <button class="btn-primary" id="nf-save">공지 올리기</button>`);
+  $('#nf-save').onclick=async()=>{
+    const title=$('#nf-title').value.trim(); if(!title){ toast('제목을 입력해 주세요'); return; }
+    const obj={ cat:($('#nf-cat').value.trim()||'안내'), title, body:$('#nf-body').value.trim(), date:$('#nf-date').value||todayStr, important:$('#nf-imp').checked };
+    toast('공지 올리는 중…');
+    const ok=await postNotice(obj);
+    if(ok){ closeSheet(); await remoteLoad(); if(state.tab==='notices') renderNotices(); toast('공지를 올렸습니다 ✓'); }
+    else toast('공지 등록 실패 — 연결을 확인하세요');
+  };
+}
+async function renderNotices(){
+  const addBtn=$('#noticeAddBtn'); if(addBtn){ addBtn.style.display=isAdmin()?'':'none'; addBtn.onclick=openNoticeForm; }
+  const all = sortByDateDesc(await Store.get('notices')); let ns=all;
+  if(state.noticeFilter==='region') ns=all.filter(n=>n.region===TRIP.region||n.region==='전체');
+  if(state.noticeFilter==='important') ns=all.filter(n=>n.important);
+  const box=$('#noticeList'); box.innerHTML='';
+  if(!ns.length){ box.innerHTML='<div class="empty">— 해당 공지가 없습니다 —</div>'; return; }
+  ns.forEach(n=>{
+    const dt = n.date? String(n.date).slice(5).replace('-','.') : '';
+    const it=el(`<div class="notice"><div class="nic" style="${tint(n.color)}">📣</div><div class="ntx"><span class="badge" style="${tint(n.color)}">${escapeHtml(n.cat||'')}</span>${n.important?'<span class="badge" style="background:#fbe9e4;color:var(--seal);margin-left:5px">★ 중요</span>':''}<h4>${escapeHtml(n.title||'')}</h4><p>${escapeHtml(n.body||'')}</p></div><div class="dt" style="text-align:right">${dt}${isAdmin()?`<br/><button class="del ndel" style="padding:2px 0;margin-top:5px">삭제</button>`:''}</div></div>`);
+    const db=it.querySelector('.ndel'); if(db) db.onclick=()=>deleteNoticeRemote(n);
+    box.appendChild(it);
+  });
+}
+
+/* ============================================================
+   RENDER: STATS
+   ============================================================ */
+async function renderStats(){
+  if(!state.statDate) state.statDate = clampTripDate(todayStr);
+  const d=parse(state.statDate);
+  $('#statDateBig').textContent=`2026. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')} (${WD[d.getDay()]})`;
+  $('#statDateLabel').textContent=`${d.getMonth()+1}.${d.getDate()}`;
+  let list=await Store.get('stats'); if(!Array.isArray(list)) list=[];
+  const nameInput=$('#statName');
+  if(nameInput && !nameInput.value){ nameInput.value=(await Store.get('userName'))||(await Store.get('statName'))||''; }
+  const myName=nameInput? nameInput.value.trim() : '';
+  const mine=list.find(r=>r.date===state.statDate && r.name===myName) || {};
+  // 오늘 팀 합계 (그 날짜의 모든 사람 합산)
+  const sum={}; STAT_DEFS.forEach(s=>sum[s.key]=0);
+  list.filter(r=>r.date===state.statDate).forEach(r=>STAT_DEFS.forEach(s=>sum[s.key]+=(r[s.key]||0)));
+  const sumBox=$('#statSummary'); sumBox.innerHTML='';
+  STAT_DEFS.forEach(s=>sumBox.appendChild(el(`<div><b class="cormorant">${sum[s.key]}</b><small>${s.name}</small></div>`)));
+  // 내 입력 (선택 이름 기준)
+  const inp=$('#statInputs'); inp.innerHTML='';
+  STAT_DEFS.forEach(s=>{
+    const row=el(`<div class="statrow"><div class="sic" style="${tint(s.color)}"><span style="font-size:18px">${s.ic}</span></div><div class="sl"><h4>${s.name} 수</h4><p>${s.desc}</p></div><div class="stepper"><button data-k="${s.key}" data-d="-1">−</button><input id="st-${s.key}" type="number" inputmode="numeric" value="${mine[s.key]||0}" /><button data-k="${s.key}" data-d="1">+</button></div></div>`);
+    inp.appendChild(row);
+  });
+  inp.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{
+    const i=$('#st-'+b.dataset.k); i.value=Math.max(0,(parseInt(i.value)||0)+parseInt(b.dataset.d));
+  });
+  // 누적 (전체 사람·전체 날짜)
+  const cum={}; STAT_DEFS.forEach(s=>cum[s.key]=0);
+  list.forEach(r=>STAT_DEFS.forEach(s=>cum[s.key]+=(r[s.key]||0)));
+  const cb=$('#statCumulative'); cb.innerHTML='';
+  STAT_DEFS.forEach(s=>cb.appendChild(el(`<div><b class="cormorant">${cum[s.key]}</b><small>${s.name}</small></div>`)));
+}
+async function saveStats(){
+  const name=$('#statName').value.trim();
+  if(!name){ toast('먼저 이름을 입력해 주세요'); $('#statName').focus(); return; }
+  Store.setLocal('statName', name);
+  let list=await Store.get('stats'); if(!Array.isArray(list)) list=[];
+  const obj={ date:state.statDate, name };
+  STAT_DEFS.forEach(s=>obj[s.key]=parseInt($('#st-'+s.key).value)||0);
+  const idx=list.findIndex(r=>r.date===state.statDate && r.name===name);
+  if(idx>=0) list[idx]=obj; else list.push(obj);
+  await Store.set('stats', list);
+  renderStats(); toast(`${name}님 통계를 저장했습니다 ✓`);
+}
+
+/* ============================================================
+   RENDER: PRAYER
+   ============================================================ */
+async function renderPrayer(){
+  const tp=$('#teamPrayer'); tp.innerHTML='';
+  SEED.teamPrayer.forEach(p=>tp.appendChild(el(`<div class="prayer"><h4><span class="dot">●</span>${p.h}을(를) 위해 기도해 주세요.</h4><p>${p.b}</p></div>`)));
+  const mine=await Store.get('myPrayer'); const mp=$('#myPrayer'); mp.innerHTML='';
+  if(!mine.length){ mp.innerHTML='<div class="empty">— 아직 작성된 기도제목이 없습니다 —</div>'; }
+  else mine.forEach(p=>{
+    const it=el(`<div class="prayer" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="min-width:0"><h4><span class="dot" style="color:var(--seal)">●</span>${escapeHtml(p.text)}</h4>${p.author?`<div style="font-size:10.5px;color:var(--ink-soft);margin:3px 0 0 17px">✍️ ${escapeHtml(p.author)}</div>`:''}</div><button class="del" data-id="${p.id}">삭제</button></div>`);
+    it.querySelector('.del').onclick=async()=>{ const arr=(await Store.get('myPrayer')).filter(x=>x.id!==p.id); await Store.set('myPrayer',arr); renderPrayer(); renderHomePrayer(); };
+    mp.appendChild(it);
+  });
+}
+async function addPrayer(){
+  const i=$('#prayerInput'); const v=i.value.trim(); if(!v) return;
+  const author=(await Store.get('userName'))||'';
+  const arr=await Store.get('myPrayer'); arr.unshift({id:'p'+Date.now(), text:v, date:todayStr, author});
+  await Store.set('myPrayer',arr); i.value=''; renderPrayer(); renderHomePrayer(); toast('기도제목을 저장했습니다 🙏');
+}
+
+/* ============================================================
+   RENDER: LIBRARY
+   ============================================================ */
+function renderLibrary(){
+  const box=$('#libList'); box.innerHTML='';
+  SEED.library.forEach(l=>{
+    const it=el(`<div class="libitem"><div class="lic" style="${tint(l.color)}"><span style="font-size:21px">${l.ic}</span></div><div class="lb"><h4>${l.title}</h4><p><span class="tag-type" style="background:color-mix(in srgb,${l.tcolor} 15%,#fff);color:${l.tcolor}">${l.type}</span>${l.desc}</p></div><button class="open" style="background:${l.tcolor}">열기</button></div>`);
+    it.querySelector('.open').onclick=()=>{
+      if(l.page) go(l.page);
+      else if(l.url && /\.pdf($|\?)/i.test(l.url
